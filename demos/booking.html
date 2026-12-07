@@ -1,0 +1,770 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230b0b0d'/%3E%3Cpath d='M9 22 16 9l7 13' stroke='%23ff6b35' stroke-width='2.5' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E" />
+<title>Rivergum Skin Studio — book online (demo)</title>
+<meta name="robots" content="noindex" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+<style>
+  :root{
+    --bg:#0b0b0d;
+    --panel:#111114;
+    --panel-2:#15151a;
+    --text:#f2efe9;
+    --muted:#a09c95;
+    --muted-2:#767168;
+    --accent:#ff6b35;
+    --accent-soft:rgba(255,107,53,.14);
+    --line:rgba(255,255,255,.1);
+    --line-soft:rgba(255,255,255,.06);
+    --good:#6fbf73;
+    --display:'Instrument Serif',Georgia,serif;
+    --sans:'Inter',system-ui,-apple-system,sans-serif;
+    --pad:clamp(18px,5vw,44px);
+  }
+  *,*::before,*::after{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0;background:var(--bg);color:var(--text);
+    font-family:var(--sans);font-size:16px;line-height:1.65;
+    -webkit-font-smoothing:antialiased;overflow-x:hidden;
+  }
+  h1,h2,h3,h4,p,figure,ol,ul{margin:0}
+  ul,ol{padding:0;list-style:none}
+  a{color:inherit;text-decoration:none}
+  button,input,textarea,select{font:inherit;color:inherit}
+  button{background:none;border:0;cursor:pointer}
+  :focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+  .wrap{width:min(1120px,100% - var(--pad) * 2);margin-inline:auto}
+  .sr{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+
+  /* header */
+  .hdr{position:sticky;top:0;z-index:40;background:rgba(11,11,13,.86);backdrop-filter:blur(14px);border-bottom:1px solid var(--line-soft)}
+  .hdr__in{display:flex;align-items:center;gap:clamp(14px,4vw,34px);padding-block:14px}
+  .logo{display:flex;align-items:center;gap:10px;margin-right:auto;font-family:var(--display);font-size:1.25rem;letter-spacing:-.01em}
+  .logo__mark{display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--accent-soft);color:var(--accent);font-family:var(--sans);font-size:.8rem;font-weight:700}
+  .hdr__nav{display:flex;gap:clamp(12px,2.6vw,26px);font-size:.84rem;color:var(--muted)}
+  .hdr__nav a{padding-block:3px;border-bottom:1px solid transparent;transition:color .2s ease,border-color .2s ease}
+  .hdr__nav a:hover{color:var(--text);border-color:var(--accent)}
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:12px 20px;border-radius:8px;background:var(--accent);color:#120806;font-size:.86rem;font-weight:600;transition:background .2s ease,transform .2s ease}
+  .btn:hover{background:#ff8559}
+  .btn--sm{padding:9px 14px;font-size:.8rem}
+  .btn--ghost{background:none;border:1px solid var(--line);color:var(--text);font-weight:500}
+  .btn--ghost:hover{background:rgba(255,255,255,.05)}
+  .btn[disabled]{opacity:.4;cursor:not-allowed}
+  .hdr__phone{font-size:.82rem;color:var(--muted)}
+
+  /* hero */
+  .hero{padding-block:clamp(54px,9vw,104px) clamp(30px,4vw,52px);position:relative;overflow:hidden}
+  .hero::after{content:'';position:absolute;inset:-20% -10% auto auto;width:520px;height:520px;border-radius:50%;background:radial-gradient(circle,rgba(255,107,53,.18),transparent 62%);pointer-events:none}
+  .kicker{font-size:.7rem;font-weight:600;letter-spacing:.18em;text-transform:uppercase;color:var(--accent)}
+  h1{font-family:var(--display);font-weight:400;font-size:clamp(2.6rem,6.6vw,4.6rem);line-height:.98;letter-spacing:-.02em;margin-top:16px;max-width:16ch}
+  h1 em{font-style:italic;color:var(--accent)}
+  .lede{margin-top:22px;max-width:52ch;color:var(--muted);font-size:1.02rem}
+  .hero__row{display:flex;flex-wrap:wrap;align-items:center;gap:14px 24px;margin-top:30px}
+  .hero__meta{display:flex;flex-wrap:wrap;gap:8px 22px;margin-top:26px;font-size:.8rem;color:var(--muted-2)}
+  .po{padding:5px 11px;border:1px solid var(--line);border-radius:999px;font-size:.72rem;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+
+  /* booking shell */
+  .book{padding-block:clamp(36px,5vw,64px);border-top:1px solid var(--line-soft);scroll-margin-top:72px}
+  .book__grid{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(0,.8fr);gap:clamp(22px,3.6vw,40px);align-items:start}
+
+  .steps{display:flex;flex-wrap:wrap;gap:6px 26px;padding-bottom:18px;border-bottom:1px solid var(--line-soft)}
+  .step{display:flex;align-items:center;gap:9px;font-size:.78rem;letter-spacing:.02em;color:var(--muted-2)}
+  .step b{display:grid;place-items:center;width:24px;height:24px;border-radius:50%;border:1px solid var(--line);font-size:.72rem;font-weight:600;color:var(--muted)}
+  .step.is-current{color:var(--text)}
+  .step.is-current b{border-color:var(--accent);color:var(--accent)}
+  .step.is-done b{border-color:var(--accent);background:var(--accent);color:#120806}
+  .step.is-done{color:var(--muted)}
+
+  .pane{padding-top:26px}
+  .pane[hidden]{display:none}
+  .pane__k{font-size:.68rem;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:var(--muted-2)}
+  .pane h2{font-family:var(--display);font-weight:400;font-size:clamp(1.7rem,3vw,2.3rem);line-height:1.04;letter-spacing:-.01em;margin-top:10px}
+  .pane__sub{margin-top:10px;font-size:.9rem;color:var(--muted)}
+
+  .treats{display:grid;gap:10px;margin-top:22px}
+  .treat{display:grid;grid-template-columns:22px minmax(0,1fr) auto;gap:4px 14px;align-items:center;padding:15px 17px;text-align:left;border:1px solid var(--line);border-radius:10px;background:var(--panel);transition:border-color .2s ease,background .2s ease}
+  .treat:hover{border-color:rgba(255,107,53,.45)}
+  .treat__pip{grid-row:span 2;width:16px;height:16px;border-radius:50%;border:1px solid var(--muted-2);position:relative}
+  .treat[aria-pressed='true']{border-color:var(--accent);background:var(--panel-2)}
+  .treat[aria-pressed='true'] .treat__pip{border-color:var(--accent)}
+  .treat[aria-pressed='true'] .treat__pip::after{content:'';position:absolute;inset:3px;border-radius:50%;background:var(--accent)}
+  .treat__name{font-size:.98rem;font-weight:600;letter-spacing:-.005em}
+  .treat__meta{grid-column:2;font-size:.78rem;color:var(--muted)}
+  .treat__price{grid-row:span 2;grid-column:3;font-family:var(--display);font-size:1.4rem;line-height:1}
+
+  .pane__actions{display:flex;flex-wrap:wrap;align-items:center;gap:12px;margin-top:26px}
+
+  .dates{display:flex;gap:8px;overflow-x:auto;padding:4px 2px 12px;margin-top:20px;scrollbar-width:thin}
+  .day{flex:0 0 auto;display:grid;gap:2px;place-items:center;min-width:74px;padding:11px 8px;border:1px solid var(--line);border-radius:10px;background:var(--panel);transition:border-color .2s ease,background .2s ease}
+  .day span{font-size:.64rem;letter-spacing:.1em;text-transform:uppercase;color:var(--muted-2)}
+  .day b{font-family:var(--display);font-weight:400;font-size:1.35rem;line-height:1}
+  .day i{font-style:normal;font-size:.62rem;color:var(--muted-2)}
+  .day:hover:not([disabled]){border-color:rgba(255,107,53,.45)}
+  .day[aria-pressed='true']{border-color:var(--accent);background:var(--panel-2)}
+  .day[disabled]{opacity:.42;cursor:not-allowed}
+
+  .slots{display:grid;grid-template-columns:repeat(auto-fill,minmax(84px,1fr));gap:8px;margin-top:14px}
+  .slot{padding:10px 8px;border:1px solid var(--line);border-radius:8px;background:var(--panel);font-size:.82rem;font-variant-numeric:tabular-nums;transition:border-color .2s ease,background .2s ease}
+  .slot:hover:not([disabled]){border-color:rgba(255,107,53,.45)}
+  .slot[aria-pressed='true']{border-color:var(--accent);background:var(--accent-soft)}
+  .slot[disabled]{opacity:.36;cursor:not-allowed;text-decoration:line-through}
+  .slots__note{margin-top:14px;font-size:.8rem;color:var(--muted-2)}
+
+  /* details form */
+  .form{display:grid;grid-template-columns:1fr 1fr;gap:14px 16px;margin-top:22px}
+  .field{display:grid;gap:6px}
+  .field--wide{grid-column:1/-1}
+  .field label{font-size:.72rem;letter-spacing:.1em;text-transform:uppercase;color:var(--muted-2)}
+  .field input,.field textarea{width:100%;padding:11px 13px;border:1px solid var(--line);border-radius:8px;background:var(--panel);color:var(--text);font-size:.92rem;transition:border-color .2s ease}
+  .field input:focus,.field textarea:focus{border-color:var(--accent);outline:none}
+  .field textarea{resize:vertical;min-height:76px}
+  .field__err{font-size:.75rem;color:#ff9a7a}
+  .field__err:empty{display:none}
+  .field input[aria-invalid='true']{border-color:#ff9a7a}
+  .deposit{grid-column:1/-1;display:flex;align-items:flex-start;gap:12px;padding:14px 16px;border:1px dashed var(--line);border-radius:10px;font-size:.8rem;color:var(--muted)}
+  .deposit b{color:var(--text);font-weight:600}
+
+  /* sidebar summary */
+  .side{position:sticky;top:84px;padding:20px 20px 22px;border:1px solid var(--line);border-radius:14px;background:var(--panel)}
+  .side__k{font-size:.66rem;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:var(--muted-2)}
+  .side h3{font-family:var(--display);font-weight:400;font-size:1.5rem;line-height:1.1;margin-top:10px}
+  .side__rows{display:grid;gap:10px;margin-top:18px;padding-top:16px;border-top:1px solid var(--line-soft);font-size:.82rem}
+  .side__row{display:flex;justify-content:space-between;gap:14px;color:var(--muted)}
+  .side__row b{color:var(--text);font-weight:500;text-align:right}
+  .side__total{display:flex;justify-content:space-between;align-items:baseline;gap:14px;margin-top:18px;padding-top:16px;border-top:1px solid var(--line-soft)}
+  .side__total span{font-size:.8rem;color:var(--muted)}
+  .side__total b{font-family:var(--display);font-weight:400;font-size:1.8rem;line-height:1}
+  .side__fine{margin-top:16px;font-size:.74rem;line-height:1.6;color:var(--muted-2)}
+
+  /* confirmation */
+  .done{display:grid;gap:8px;margin-top:26px;padding:22px;border:1px solid rgba(111,191,115,.35);border-radius:14px;background:rgba(111,191,115,.07)}
+  .done__k{font-size:.68rem;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:var(--good)}
+  .done h3{font-family:var(--display);font-weight:400;font-size:1.7rem;line-height:1.1}
+  .done p{font-size:.88rem;color:var(--muted)}
+  .ref{font-variant-numeric:tabular-nums;letter-spacing:.08em}
+  .done__actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px}
+
+  /* footer */
+  .ftr{padding-block:clamp(40px,6vw,70px);border-top:1px solid var(--line-soft);font-size:.84rem;color:var(--muted)}
+  .ftr__grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+  .ftr h4{font-family:var(--display);font-weight:400;font-size:1.15rem;color:var(--text)}
+  .ftr p{margin-top:6px}
+  .ftr a:hover{color:var(--text)}
+  .ftr__note{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 20px;margin-top:34px;padding-top:18px;border-top:1px solid var(--line-soft);font-size:.76rem;color:var(--muted-2)}
+
+  .demo-badge{position:fixed;left:16px;bottom:16px;z-index:60;padding:7px 12px;border-radius:999px;background:rgba(11,11,13,.9);border:1px solid var(--line);color:var(--muted);font-size:.68rem;letter-spacing:.06em;backdrop-filter:blur(10px)}
+  .demo-chat{position:fixed;right:16px;bottom:16px;z-index:60;display:inline-flex;align-items:center;gap:8px;padding:10px 15px;border-radius:999px;background:var(--accent);color:#120806;font-size:.76rem;font-weight:600;box-shadow:0 18px 40px -18px rgba(0,0,0,.9)}
+  .demo-chat:hover{background:#ff8559}
+
+  @media (max-width:960px){
+    .book__grid{grid-template-columns:1fr}
+    .side{position:static;order:-1}
+    .side h3{font-size:1.3rem}
+    .ftr__grid{grid-template-columns:1fr 1fr}
+  }
+  @media (max-width:720px){
+    .hdr__nav{display:none}
+    .hdr__phone{display:none}
+    .treats{gap:8px}
+    .treat{grid-template-columns:22px minmax(0,1fr);gap:2px 12px}
+    .treat__price{grid-row:auto;grid-column:2;font-size:1.05rem;margin-top:2px}
+    .form{grid-template-columns:1fr}
+    .ftr__grid{grid-template-columns:1fr}
+    .demo-badge{left:12px;bottom:12px}
+    .demo-chat{right:12px;bottom:12px}
+  }
+  @media (prefers-reduced-motion:reduce){
+    html{scroll-behavior:auto}
+    *,*::before,*::after{transition-duration:.001ms !important;animation-duration:.001ms !important}
+  }
+</style>
+</head>
+<body>
+
+<header class="hdr">
+  <div class="wrap hdr__in">
+    <a class="logo" href="#top"><span class="logo__mark" aria-hidden="true">R</span>Rivergum Skin Studio</a>
+    <nav class="hdr__nav" aria-label="Primary">
+      <a href="#book">Book online</a>
+      <a href="#visit">Visit</a>
+    </nav>
+    <p class="hdr__phone">0493 326 059</p>
+    <a class="btn btn--sm" href="#book">Book online</a>
+  </div>
+</header>
+
+<main id="top">
+
+  <section class="hero">
+    <div class="wrap">
+      <p class="kicker">Rivergum Skin Studio · Melton South</p>
+      <h1>Pick a time.<br />It's actually <em>yours.</em></h1>
+      <p class="lede">
+        Facials, massage and the occasional head-to-toe reset. Availability below is live —
+        if a time is taken it says so, and if it doesn't fit before closing it isn't offered.
+      </p>
+      <div class="hero__row">
+        <a class="btn" href="#book">Book a treatment</a>
+        <p class="po">$30 deposit, taken off the price</p>
+      </div>
+      <div class="hero__meta">
+        <span>Tue–Sat, 9am–5pm</span>
+        <span>Closed Sunday and Monday</span>
+        <span>12 Example St, Melton South</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="book" id="book">
+    <div class="wrap">
+      <div class="book__grid">
+
+        <div class="panel">
+
+          <ol class="steps" aria-label="Booking steps">
+            <li class="step is-current" data-step="1"><b>1</b>Treatment</li>
+            <li class="step" data-step="2"><b>2</b>Day and time</li>
+            <li class="step" data-step="3"><b>3</b>Your details</li>
+            <li class="step" data-step="4"><b>4</b>Confirmed</li>
+          </ol>
+
+          <!-- 1 treatment -->
+          <div class="pane" id="pane-1">
+            <p class="pane__k">Step one</p>
+            <h2 tabindex="-1" id="head-1">What are you in for?</h2>
+            <p class="pane__sub">Each treatment shows its length, because the length decides which times are offered next.</p>
+
+            <div class="treats" role="group" aria-labelledby="head-1">
+              <button class="treat" type="button" data-treat="0" aria-pressed="false">
+                <span class="treat__pip" aria-hidden="true"></span>
+                <span class="treat__name">Signature facial</span>
+                <span class="treat__meta">60 min · cleanse, exfoliate, mask</span>
+                <span class="treat__price">$120</span>
+              </button>
+              <button class="treat" type="button" data-treat="1" aria-pressed="false">
+                <span class="treat__pip" aria-hidden="true"></span>
+                <span class="treat__name">Deep cleanse facial</span>
+                <span class="treat__meta">75 min · for congestion and breakouts</span>
+                <span class="treat__price">$150</span>
+              </button>
+              <button class="treat" type="button" data-treat="2" aria-pressed="false">
+                <span class="treat__pip" aria-hidden="true"></span>
+                <span class="treat__name">Relaxation massage</span>
+                <span class="treat__meta">60 min · shoulders, back, neck</span>
+                <span class="treat__price">$110</span>
+              </button>
+              <button class="treat" type="button" data-treat="3" aria-pressed="false">
+                <span class="treat__pip" aria-hidden="true"></span>
+                <span class="treat__name">Head-to-toe reset</span>
+                <span class="treat__meta">120 min · facial and massage together</span>
+                <span class="treat__price">$220</span>
+              </button>
+            </div>
+
+            <div class="pane__actions">
+              <button class="btn" type="button" id="toTime" disabled>Choose a day</button>
+              <p class="pane__sub" id="pickHint">Pick one treatment to keep going.</p>
+            </div>
+          </div>
+
+          <!-- 2 day and time -->
+          <div class="pane" id="pane-2" hidden>
+            <p class="pane__k">Step two</p>
+            <h2 tabindex="-1" id="head-2">When suits?</h2>
+            <p class="pane__sub" id="timeSub">Days in the next two weeks. Closed days can't be picked.</p>
+
+            <div class="dates" id="dates" role="group" aria-label="Pick a day"></div>
+
+            <div id="slotWrap" hidden>
+              <p class="pane__k" style="margin-top:18px">Times on <span id="slotDay"></span></p>
+              <div class="slots" id="slots" role="group" aria-label="Pick a time"></div>
+              <p class="slots__note" id="slotNote"></p>
+            </div>
+
+            <div class="pane__actions">
+              <button class="btn" type="button" id="toDetails" disabled>Add my details</button>
+              <button class="btn btn--ghost" type="button" data-back="1">Back</button>
+            </div>
+          </div>
+
+          <!-- 3 details -->
+          <div class="pane" id="pane-3" hidden>
+            <p class="pane__k">Step three</p>
+            <h2 tabindex="-1" id="head-3">Who's the booking for?</h2>
+            <p class="pane__sub">Straight to you — no account, no marketing list.</p>
+
+            <form class="form" id="detailsForm" novalidate>
+              <div class="field">
+                <label for="fName">Name</label>
+                <input id="fName" name="name" type="text" autocomplete="name" aria-describedby="eName" />
+                <p class="field__err" id="eName"></p>
+              </div>
+              <div class="field">
+                <label for="fPhone">Mobile</label>
+                <input id="fPhone" name="phone" type="tel" inputmode="tel" autocomplete="tel" aria-describedby="ePhone" />
+                <p class="field__err" id="ePhone"></p>
+              </div>
+              <div class="field field--wide">
+                <label for="fEmail">Email</label>
+                <input id="fEmail" name="email" type="email" autocomplete="email" aria-describedby="eEmail" />
+                <p class="field__err" id="eEmail"></p>
+              </div>
+              <div class="field field--wide">
+                <label for="fNotes">Anything I should know? (optional)</label>
+                <textarea id="fNotes" name="notes"></textarea>
+              </div>
+              <p class="deposit">
+                <span aria-hidden="true">◆</span>
+                <span><b>$30 deposit</b> comes off the treatment price. On the live build the card step sits here and takes it; this demo doesn't take payments.</span>
+              </p>
+              <div class="pane__actions" style="grid-column:1/-1;margin-top:4px">
+                <button class="btn" type="submit">Confirm booking</button>
+                <button class="btn btn--ghost" type="button" data-back="2">Back</button>
+              </div>
+            </form>
+          </div>
+
+          <!-- 4 confirmed -->
+          <div class="pane" id="pane-4" hidden>
+            <p class="pane__k">Step four</p>
+            <h2 tabindex="-1" id="head-4">Booked.</h2>
+            <div class="done">
+              <p class="done__k">Confirmed</p>
+              <h3 id="doneTitle">Signature facial — Tue 9:00am</h3>
+              <p id="doneSub"></p>
+              <p>Reference <span class="ref" id="doneRef">—</span>. A text goes to the number you gave on the live build; this demo stops here.</p>
+              <div class="done__actions">
+                <a class="btn btn--sm" id="ics" href="#" download="appointment.ics">Add to calendar</a>
+                <button class="btn btn--ghost btn--sm" type="button" id="again">Book another</button>
+              </div>
+            </div>
+          </div>
+
+        </div>
+
+        <aside class="side" aria-label="Your booking so far">
+          <p class="side__k">Your booking</p>
+          <h3 id="sumTitle">Nothing picked yet</h3>
+          <div class="side__rows">
+            <p class="side__row"><span>When</span><b id="sumWhen">—</b></p>
+            <p class="side__row"><span>Length</span><b id="sumLen">—</b></p>
+            <p class="side__row"><span>Deposit</span><b>$30, taken off</b></p>
+          </div>
+          <p class="side__total"><span>Treatment</span><b id="sumTotal">—</b></p>
+          <p class="side__fine">This whole page is the Custom build: booking flow, live availability, deposit step and a calendar confirmation. That's the from-$1,400 build, not a template.</p>
+        </aside>
+
+      </div>
+    </div>
+  </section>
+
+  <section class="book" id="visit">
+    <div class="wrap" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:24px 40px">
+      <div>
+        <p class="kicker">Visit</p>
+        <h2 style="font-family:var(--display);font-weight:400;font-size:clamp(1.6rem,2.6vw,2rem);margin-top:10px">12 Example St, Melton South</h2>
+        <p style="margin-top:10px;font-size:.9rem;color:var(--muted)">Park out the back. Door on the side street — the one with the plant.</p>
+      </div>
+      <div>
+        <p class="kicker">Hours</p>
+        <p style="margin-top:10px;font-size:.9rem;color:var(--muted)">Tuesday to Saturday, 9am–5pm.<br />Closed Sunday and Monday.</p>
+      </div>
+      <div>
+        <p class="kicker">Talk to me</p>
+        <p style="margin-top:10px;font-size:.9rem;color:var(--muted)"><a href="tel:+61493326059">0493 326 059</a><br />Questions before you book are fine.</p>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="ftr">
+  <div class="wrap">
+    <div class="ftr__grid">
+      <div>
+        <h4>Rivergum Skin Studio</h4>
+        <p>12 Example St, Melton South</p>
+        <p><a href="tel:+61493326059">0493 326 059</a></p>
+      </div>
+      <div>
+        <h4>Book</h4>
+        <p>Online, any hour</p>
+        <p><a href="#book">Back to the top of the form</a></p>
+      </div>
+      <div>
+        <h4>Made by</h4>
+        <p>After School Sites</p>
+        <p><a href="../showcase.html">See the other previews</a></p>
+      </div>
+    </div>
+    <p class="ftr__note">
+      <span>Demo site · fictional business · placeholder photos · © <span id="year">2026</span> Rivergum Skin Studio</span>
+      <span>Custom build preview · no payments taken</span>
+    </p>
+  </div>
+</footer>
+
+<div class="demo-badge">Demo · booking flow, no payment taken</div>
+<a class="demo-chat" href="#" onclick="return false" aria-label="Chatbot placeholder, not wired up">
+  <svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true"><path d="M21 11.5a8.5 8.5 0 0 1-12.3 7.6L3 21l1.9-5.7A8.5 8.5 0 1 1 21 11.5Z" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"/></svg>
+  <span>Chatbot</span>
+</a>
+
+<script>
+(function () {
+  'use strict';
+
+  var TREATMENTS = [
+    { name: 'Signature facial', mins: 60, price: 120 },
+    { name: 'Deep cleanse facial', mins: 75, price: 150 },
+    { name: 'Relaxation massage', mins: 60, price: 110 },
+    { name: 'Head-to-toe reset', mins: 120, price: 220 }
+  ];
+
+  var OPEN = 9 * 60;   /* 9am */
+  var CLOSE = 17 * 60; /* 5pm */
+  var DEPOSIT = 30;
+
+  var state = { step: 1, treat: null, date: null, slot: null, ref: '' };
+
+  var panes = [1, 2, 3, 4].map(function (n) { return document.getElementById('pane-' + n); });
+  var heads = [1, 2, 3, 4].map(function (n) { return document.getElementById('head-' + n); });
+  var steps = Array.prototype.slice.call(document.querySelectorAll('.step'));
+  var treats = Array.prototype.slice.call(document.querySelectorAll('.treat'));
+  var toTime = document.getElementById('toTime');
+  var pickHint = document.getElementById('pickHint');
+  var datesEl = document.getElementById('dates');
+  var slotsEl = document.getElementById('slots');
+  var slotWrap = document.getElementById('slotWrap');
+  var slotDay = document.getElementById('slotDay');
+  var slotNote = document.getElementById('slotNote');
+  var toDetails = document.getElementById('toDetails');
+  var timeSub = document.getElementById('timeSub');
+  var form = document.getElementById('detailsForm');
+  var sumTitle = document.getElementById('sumTitle');
+  var sumWhen = document.getElementById('sumWhen');
+  var sumLen = document.getElementById('sumLen');
+  var sumTotal = document.getElementById('sumTotal');
+  var doneTitle = document.getElementById('doneTitle');
+  var doneSub = document.getElementById('doneSub');
+  var doneRef = document.getElementById('doneRef');
+  var icsLink = document.getElementById('ics');
+
+  function pad(n) { return (n < 10 ? '0' : '') + n; }
+
+  function dayKey(d) {
+    return d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate());
+  }
+
+  function sameDay(a, b) {
+    return a.getFullYear() === b.getFullYear() && a.getMonth() === b.getMonth() && a.getDate() === b.getDate();
+  }
+
+  function humanDay(d) {
+    var days = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
+    var months = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+    return days[d.getDay()] + ' ' + d.getDate() + ' ' + months[d.getMonth()];
+  }
+
+  function humanMins(mins) {
+    if (mins < 60) return mins + ' min';
+    var h = Math.floor(mins / 60);
+    var m = mins % 60;
+    return h + (h === 1 ? ' hr' : ' hrs') + (m ? ' ' + m + ' min' : '');
+  }
+
+  function clock(mins) {
+    var h = Math.floor(mins / 60);
+    var m = mins % 60;
+    var suffix = h >= 12 ? 'pm' : 'am';
+    var h12 = h % 12;
+    if (h12 === 0) h12 = 12;
+    return h12 + ':' + pad(m) + suffix;
+  }
+
+  /* A booking isn't random: the same day and time always reads the same,
+     so a demo that's revisited looks like a real diary. */
+  function seed(str) {
+    var h = 0;
+    for (var i = 0; i < str.length; i++) {
+      h = (h * 31 + str.charCodeAt(i)) % 1000003;
+    }
+    return h;
+  }
+
+  function isOpen(d) {
+    var day = d.getDay();
+    return day !== 0 && day !== 1;
+  }
+
+  function slotState(d, start, mins) {
+    if (start + mins > CLOSE) return 'late';
+    var now = new Date();
+    if (sameDay(d, now) && start <= now.getHours() * 60 + now.getMinutes()) return 'past';
+    return seed(dayKey(d) + '|' + start) % 6 === 0 ? 'booked' : 'free';
+  }
+
+  function slotsFor(d, mins) {
+    var out = [];
+    for (var t = OPEN; t + mins <= CLOSE; t += 30) {
+      out.push({ start: t, label: clock(t), state: slotState(d, t, mins) });
+    }
+    return out;
+  }
+
+  function treat() { return state.treat === null ? null : TREATMENTS[state.treat]; }
+
+  function showStep(n) {
+    state.step = n;
+    panes.forEach(function (pane, i) { pane.hidden = i !== n - 1; });
+    steps.forEach(function (step, i) {
+      step.classList.toggle('is-current', i === n - 1);
+      step.classList.toggle('is-done', i < n - 1);
+      if (i === n - 1) step.setAttribute('aria-current', 'step');
+      else step.removeAttribute('aria-current');
+    });
+    if (n === 2) buildDates();
+    if (heads[n - 1]) heads[n - 1].focus({ preventScroll: true });
+    var anchor = document.getElementById('book');
+    if (anchor && n > 1) anchor.scrollIntoView({ block: 'start' });
+  }
+
+  function refreshSummary() {
+    var t = treat();
+    sumTitle.textContent = t ? t.name : 'Nothing picked yet';
+    sumTotal.textContent = t ? '$' + t.price : '—';
+    sumLen.textContent = t ? humanMins(t.mins) : '—';
+    sumWhen.textContent = state.date
+      ? humanDay(state.date) + (state.slot ? ' · ' + state.slot : '')
+      : '—';
+  }
+
+  function refreshTimeButton() {
+    var ready = state.date && state.slot;
+    toDetails.disabled = !ready;
+    toDetails.setAttribute('aria-disabled', String(!ready));
+  }
+
+  /* step 1 */
+  treats.forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      state.treat = Number(btn.dataset.treat);
+      state.slot = null;
+      treats.forEach(function (other) {
+        other.setAttribute('aria-pressed', String(other === btn));
+      });
+      var t = treat();
+      toTime.disabled = false;
+      pickHint.textContent = t.name + ' · ' + humanMins(t.mins) + ' · $' + t.price + ' — now pick a day.';
+      refreshSummary();
+      refreshTimeButton();
+    });
+  });
+
+  toTime.addEventListener('click', function () {
+    if (!treat()) return;
+    /* drop a chosen day that's now closed or can't fit the new length */
+    if (state.date && (!isOpen(state.date) || !slotsFor(state.date, treat().mins).some(function (s) { return s.state === 'free'; }))) {
+      state.date = null;
+      state.slot = null;
+    }
+    showStep(2);
+  });
+
+  /* step 2 */
+  function buildDates() {
+    var today = new Date();
+    datesEl.innerHTML = '';
+    for (var i = 0; i < 14; i++) {
+      (function (offset) {
+        var d = new Date(today.getFullYear(), today.getMonth(), today.getDate() + offset);
+        var open = isOpen(d);
+        var free = open && slotsFor(d, treat().mins).some(function (s) { return s.state === 'free'; });
+        var btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'day';
+        btn.disabled = !open || !free;
+        btn.setAttribute('aria-pressed', String(state.date ? sameDay(state.date, d) : false));
+        btn.setAttribute('aria-label', humanDay(d) + (open ? (free ? '' : ', fully booked') : ', closed'));
+        btn.innerHTML =
+          '<span>' + (offset === 0 ? 'Today' : ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'][d.getDay()]) + '</span>' +
+          '<b>' + d.getDate() + '</b>' +
+          '<i>' + (open ? (free ? '' : 'Full') : 'Closed') + '</i>';
+        btn.addEventListener('click', function () {
+          state.date = d;
+          state.slot = null;
+          buildDates();
+          buildSlots();
+          refreshSummary();
+          refreshTimeButton();
+        });
+        datesEl.appendChild(btn);
+      })(i);
+    }
+  }
+
+  function buildSlots() {
+    if (!state.date) {
+      slotWrap.hidden = true;
+      return;
+    }
+    var t = treat();
+    var list = slotsFor(state.date, t.mins);
+    slotWrap.hidden = false;
+    slotDay.textContent = humanDay(state.date);
+    slotsEl.innerHTML = '';
+    var free = 0;
+
+    list.forEach(function (slot) {
+      var btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'slot';
+      btn.textContent = slot.label;
+      btn.disabled = slot.state !== 'free';
+      btn.setAttribute('aria-pressed', String(state.slot === slot.label));
+      if (slot.state !== 'free') {
+        btn.setAttribute('aria-label', slot.label + (slot.state === 'booked' ? ', taken' : ', unavailable'));
+      }
+      btn.addEventListener('click', function () {
+        state.slot = slot.label;
+        buildSlots();
+        refreshSummary();
+        refreshTimeButton();
+      });
+      slotsEl.appendChild(btn);
+      if (slot.state === 'free') free++;
+    });
+
+    if (!free) {
+      slotNote.textContent = list.length
+        ? 'Every slot that fits this treatment is taken or gone. Try the next open day.'
+        : 'This treatment is too long for the hours left. Try another day.';
+    } else {
+      slotNote.textContent = 'Struck-through times are taken, past, or too close to closing for ' + humanMins(t.mins) + '.';
+    }
+  }
+
+  /* step 3 */
+  Array.prototype.forEach.call(document.querySelectorAll('[data-back]'), function (btn) {
+    btn.addEventListener('click', function () {
+      showStep(Number(btn.dataset.back));
+    });
+  });
+
+  toDetails.addEventListener('click', function () {
+    if (!state.date || !state.slot) return;
+    showStep(3);
+  });
+
+  function setError(input, errorEl, message) {
+    input.setAttribute('aria-invalid', message ? 'true' : 'false');
+    errorEl.textContent = message;
+    return !message;
+  }
+
+  form.addEventListener('submit', function (e) {
+    e.preventDefault();
+
+    var name = document.getElementById('fName');
+    var phone = document.getElementById('fPhone');
+    var email = document.getElementById('fEmail');
+    var notes = document.getElementById('fNotes');
+
+    var okName = setError(name, document.getElementById('eName'),
+      name.value.trim().length >= 2 ? '' : 'A name to put on the booking.');
+    var digits = phone.value.replace(/\D/g, '');
+    var okPhone = setError(phone, document.getElementById('ePhone'),
+      digits.length >= 8 ? '' : 'A mobile number, at least 8 digits.');
+    var okEmail = setError(email, document.getElementById('eEmail'),
+      /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email.value.trim()) ? '' : 'An email I can send the confirmation to.');
+
+    if (!okName) { name.focus(); return; }
+    if (!okPhone) { phone.focus(); return; }
+    if (!okEmail) { email.focus(); return; }
+
+    var t = treat();
+    state.ref = 'RG-' + (1000 + seed(dayKey(state.date) + state.slot + name.value) % 9000);
+    state.notes = notes.value.trim();
+
+    doneTitle.textContent = t.name + ' — ' + humanDay(state.date) + ', ' + state.slot;
+    doneSub.textContent = humanMins(t.mins) + ' · $' + t.price + ' with a $' + DEPOSIT +
+      ' deposit taken off · ' + (state.notes ? 'your note is attached.' : 'no notes.');
+    doneRef.textContent = state.ref;
+    icsLink.href = icsUrl();
+    icsLink.setAttribute('download', state.ref + '.ics');
+
+    showStep(4);
+  });
+
+  document.getElementById('again').addEventListener('click', function () {
+    state.treat = null;
+    state.date = null;
+    state.slot = null;
+    treats.forEach(function (btn) { btn.setAttribute('aria-pressed', 'false'); });
+    toTime.disabled = true;
+    pickHint.textContent = 'Pick one treatment to keep going.';
+    form.reset();
+    ['fName', 'fPhone', 'fEmail'].forEach(function (id) {
+      var input = document.getElementById(id);
+      input.setAttribute('aria-invalid', 'false');
+      document.getElementById('e' + id.slice(1)).textContent = '';
+    });
+    refreshSummary();
+    refreshTimeButton();
+    showStep(1);
+  });
+
+  /* calendar file, built from the actual diary slot */
+  function icsStamp() {
+    var n = new Date();
+    return n.getUTCFullYear() + pad(n.getUTCMonth() + 1) + pad(n.getUTCDate()) + 'T' +
+      pad(n.getUTCHours()) + pad(n.getUTCMinutes()) + pad(n.getUTCSeconds()) + 'Z';
+  }
+
+  function icsUrl() {
+    var t = treat();
+    var d = state.date;
+    var stamp = d.getFullYear() + pad(d.getMonth() + 1) + pad(d.getDate());
+    var bits = state.slot.replace(/(\d+):(\d+)(am|pm)/, function (m, h, mm, ap) {
+      var hour = Number(h) % 12 + (ap === 'pm' ? 12 : 0);
+      return pad(hour) + mm;
+    }).replace(':', '') + '00';
+    var endMins = Number(state.slot.replace(/(\d+):(\d+)(am|pm)/, function (m, h, mm, ap) {
+      return String((Number(h) % 12 + (ap === 'pm' ? 12 : 0)) * 60 + Number(mm));
+    })) + t.mins;
+    var end = pad(Math.floor(endMins / 60)) + pad(endMins % 60) + '00';
+
+    var lines = [
+      'BEGIN:VCALENDAR',
+      'VERSION:2.0',
+      'PRODID:-//After School Sites//Booking demo//EN',
+      'BEGIN:VEVENT',
+      'UID:' + state.ref + '@demo.afterschoolsites',
+      'DTSTAMP:' + icsStamp(),
+      'DTSTART;TZID=Australia/Melbourne:' + stamp + 'T' + bits,
+      'DTEND;TZID=Australia/Melbourne:' + stamp + 'T' + end,
+      'SUMMARY:' + t.name + ' - Rivergum Skin Studio',
+      'LOCATION:12 Example St\\, Melton South\\, VIC',
+      'DESCRIPTION:Demo booking ' + state.ref + '. $' + DEPOSIT + ' deposit comes off the price.',
+      'END:VEVENT',
+      'END:VCALENDAR'
+    ];
+
+    return 'data:text/calendar;charset=utf-8,' + encodeURIComponent(lines.join('\r\n'));
+  }
+
+  refreshSummary();
+  refreshTimeButton();
+
+  var yearEl = document.getElementById('year');
+  if (yearEl) yearEl.textContent = String(new Date().getFullYear());
+})();
+</script>
+</body>
+</html>

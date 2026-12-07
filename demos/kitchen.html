@@ -1,0 +1,400 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230b0b0d'/%3E%3Cpath d='M9 22 16 9l7 13' stroke='%23ff6b35' stroke-width='2.5' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E" />
+<title>Mahreen Kitchen — Halal takeaway, Melton South (demo)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+<style>
+  :root{
+    --ink:#10241c; --ink-2:#17362a; --cream:#f7f1e4; --cream-2:#efe5d2;
+    --saffron:#d9a13b; --clay:#a8432f; --muted:#6d6a5e; --line:rgba(16,36,28,.14);
+    --serif:'Instrument Serif',Georgia,serif; --sans:'Inter',system-ui,sans-serif;
+    --r:6px; --wrap:1080px;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--cream);color:var(--ink);font-family:var(--sans);line-height:1.62;-webkit-font-smoothing:antialiased}
+  a{color:inherit;text-decoration:none}
+  button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+  h1,h2,h3,h4,p{margin:0}
+  ul{margin:0;padding:0;list-style:none}
+  :focus-visible{outline:2px solid var(--clay);outline-offset:3px;border-radius:3px}
+  .wrap{width:min(var(--wrap),100% - 40px);margin-inline:auto}
+  .kicker{font-size:.7rem;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:var(--clay)}
+  .h2{font-family:var(--serif);font-weight:400;font-size:clamp(1.9rem,3.4vw,2.7rem);line-height:1.05;letter-spacing:-.01em}
+
+  /* placeholder media */
+  .ph{position:relative;display:grid;place-items:center;overflow:hidden;border-radius:var(--r);
+    background:
+      repeating-linear-gradient(135deg,rgba(16,36,28,.055) 0 10px,transparent 10px 20px),
+      linear-gradient(150deg,var(--cream-2),#e6dbc6);
+    border:1px solid var(--line);color:#8b8272;
+    font-size:.6rem;font-weight:600;letter-spacing:.14em;text-transform:uppercase;text-align:center;padding:10px}
+  .ph::after{content:'';position:absolute;inset:0;box-shadow:inset 0 0 0 1px rgba(255,255,255,.35);border-radius:inherit;pointer-events:none}
+
+  /* header */
+  .top{position:sticky;top:0;z-index:30;background:rgba(247,241,228,.94);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+  .top__in{display:flex;align-items:center;gap:24px;min-height:66px}
+  .logo{font-family:var(--serif);font-size:1.28rem;letter-spacing:-.01em}
+  .logo span{color:var(--clay)}
+  .top nav{display:flex;gap:22px;margin-left:auto;font-size:.84rem;color:var(--muted)}
+  .top nav a:hover{color:var(--ink)}
+  .top__cta{display:inline-flex;align-items:center;gap:8px;padding:10px 16px;border-radius:var(--r);
+    background:var(--ink);color:var(--cream);font-size:.8rem;font-weight:500}
+  .top__cta:hover{background:var(--ink-2)}
+
+  /* hero */
+  .hero{padding:clamp(36px,5vw,64px) 0 clamp(30px,4vw,48px);border-bottom:1px solid var(--line)}
+  .hero__grid{display:grid;grid-template-columns:1.02fr .98fr;gap:clamp(24px,4vw,52px);align-items:center}
+  .hero h1{font-family:var(--serif);font-weight:400;font-size:clamp(2.3rem,5.2vw,3.6rem);line-height:.98;letter-spacing:-.015em;margin:14px 0 16px}
+  .hero h1 em{font-style:italic;color:var(--clay)}
+  .hero p.lede{color:var(--muted);font-size:.98rem;max-width:40ch}
+  .hero__acts{display:flex;flex-wrap:wrap;gap:10px;margin-top:24px}
+  .btn{display:inline-flex;align-items:center;gap:9px;padding:13px 20px;border-radius:var(--r);font-size:.86rem;font-weight:500;border:1px solid transparent;transition:background .2s,color .2s,border-color .2s}
+  .btn--solid{background:var(--clay);color:#fff}
+  .btn--solid:hover{background:#8e3727}
+  .btn--ghost{border-color:var(--line);color:var(--ink);background:rgba(255,255,255,.4)}
+  .btn--ghost:hover{border-color:rgba(16,36,28,.3)}
+  .hero__meta{display:flex;flex-wrap:wrap;gap:8px 20px;margin-top:22px;padding-top:18px;border-top:1px solid var(--line);font-size:.78rem;color:var(--muted)}
+  .hero__meta b{color:var(--ink);font-weight:600}
+  .hero__shot{position:relative}
+  .hero__shot .ph{aspect-ratio:4/3.4}
+  .stamp{position:absolute;left:-10px;bottom:-14px;background:var(--ink);color:var(--cream);padding:10px 14px;border-radius:var(--r);font-size:.68rem;letter-spacing:.1em;text-transform:uppercase}
+  .stamp b{display:block;font-family:var(--serif);font-size:1.15rem;letter-spacing:0;text-transform:none}
+
+  /* menu */
+  .menu{padding:clamp(40px,5vw,64px) 0}
+  .menu__head{display:flex;align-items:flex-end;justify-content:space-between;gap:24px;flex-wrap:wrap;margin-bottom:22px}
+  .menu__note{font-size:.75rem;color:var(--muted);max-width:32ch}
+  .tabs{display:flex;flex-wrap:wrap;gap:6px;padding-bottom:18px;border-bottom:1px solid var(--line);margin-bottom:6px}
+  .tab{padding:9px 15px;border-radius:999px;font-size:.8rem;font-weight:500;color:var(--muted);border:1px solid transparent;transition:.2s}
+  .tab:hover{color:var(--ink);border-color:var(--line)}
+  .tab[aria-selected="true"]{background:var(--ink);color:var(--cream)}
+  .dish{display:grid;grid-template-columns:76px 1fr auto;gap:16px;align-items:center;padding:18px 0;border-bottom:1px solid var(--line)}
+  .dish .ph{width:76px;height:76px;font-size:.5rem;padding:4px}
+  .dish h3{font-size:.98rem;font-weight:600;letter-spacing:-.005em}
+  .dish p{font-size:.82rem;color:var(--muted);margin-top:3px;max-width:48ch}
+  .tags{display:flex;gap:6px;margin-top:7px;flex-wrap:wrap}
+  .tag{font-size:.6rem;letter-spacing:.09em;text-transform:uppercase;padding:2px 7px;border-radius:3px;border:1px solid var(--line);color:var(--muted)}
+  .tag--hot{color:var(--clay);border-color:rgba(168,67,47,.3)}
+  .dish__buy{display:flex;align-items:center;gap:12px}
+  .dish__price{font-family:var(--serif);font-size:1.28rem;letter-spacing:-.01em}
+  .add{width:34px;height:34px;border-radius:50%;border:1px solid var(--line);display:grid;place-items:center;font-size:1rem;line-height:1;color:var(--ink);transition:.2s}
+  .add:hover{background:var(--ink);color:var(--cream);border-color:var(--ink)}
+
+  /* band */
+  .band{background:var(--ink);color:var(--cream);padding:clamp(34px,4.5vw,54px) 0;margin-top:clamp(30px,4vw,48px)}
+  .band__grid{display:grid;grid-template-columns:1fr .8fr;gap:clamp(24px,4vw,48px);align-items:center}
+  .band h2{font-family:var(--serif);font-weight:400;font-size:clamp(1.8rem,3vw,2.4rem);line-height:1.06}
+  .band p{color:#c8c2b2;font-size:.92rem;margin-top:12px;max-width:44ch}
+  .band .ph{aspect-ratio:16/10;background:linear-gradient(150deg,#24443a,#173026);border-color:rgba(255,255,255,.12);color:#9fb3a8}
+  .band .btn--solid{background:var(--saffron);color:var(--ink);margin-top:22px}
+  .band .btn--solid:hover{background:#e8b154}
+
+  /* reviews */
+  .reviews{padding:clamp(40px,5vw,60px) 0}
+  .reviews__grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:24px}
+  .rev{border:1px solid var(--line);border-radius:var(--r);padding:20px;background:rgba(255,255,255,.45)}
+  .rev__stars{color:var(--saffron);letter-spacing:2px;font-size:.8rem}
+  .rev p{font-size:.86rem;color:var(--muted);margin-top:10px}
+  .rev span{display:block;margin-top:14px;font-size:.68rem;letter-spacing:.1em;text-transform:uppercase;color:#928b7b}
+
+  /* footer */
+  .foot{border-top:1px solid var(--line);padding:28px 0 40px;font-size:.8rem;color:var(--muted)}
+  .foot__grid{display:grid;grid-template-columns:1.2fr 1fr 1fr;gap:24px}
+  .foot h4{font-size:.7rem;letter-spacing:.13em;text-transform:uppercase;color:var(--ink);margin-bottom:8px}
+  .foot a:hover{color:var(--clay)}
+  .foot .logo{font-size:1.1rem;margin-bottom:8px}
+
+  /* preorder bar */
+  .orderbar{position:fixed;left:50%;bottom:16px;transform:translateX(-50%) translateY(120%);z-index:55;
+    display:flex;align-items:center;gap:16px;padding:10px 12px 10px 20px;border-radius:999px;
+    background:var(--ink);color:var(--cream);box-shadow:0 18px 40px -16px rgba(16,36,28,.7);
+    transition:transform .35s cubic-bezier(.22,1,.36,1);max-width:calc(100% - 32px)}
+  .orderbar.is-on{transform:translateX(-50%) translateY(0)}
+  .orderbar b{font-family:var(--serif);font-size:1.05rem;font-weight:400}
+  .orderbar .btn{padding:9px 16px;font-size:.8rem;background:var(--saffron);color:var(--ink);border-radius:999px}
+  .orderbar__clear{font-size:.72rem;color:#b9b2a1;text-decoration:underline}
+
+  /* demo chrome */
+  .demo-badge{position:fixed;left:14px;bottom:14px;z-index:60;padding:6px 11px;border-radius:999px;background:rgba(0,0,0,.62);color:#fff;font:500 10.5px/1.4 'Inter',sans-serif;letter-spacing:.09em;text-transform:uppercase;pointer-events:none;backdrop-filter:blur(6px)}
+  .demo-chat{position:fixed;right:16px;bottom:16px;z-index:60;display:inline-flex;align-items:center;gap:8px;padding:11px 15px 11px 12px;border-radius:999px;background:#a8432f;color:#f7f1e4;font:600 12px/1 'Inter',sans-serif;box-shadow:0 14px 30px -12px rgba(0,0,0,.55);cursor:default;text-decoration:none}
+
+  @media (max-width:860px){
+    .hero__grid,.band__grid{grid-template-columns:1fr}
+    .hero__shot{order:-1}
+    .stamp{left:10px;bottom:-12px}
+    .reviews__grid{grid-template-columns:1fr}
+    .foot__grid{grid-template-columns:1fr 1fr}
+  }
+  @media (max-width:620px){
+    .top nav{display:none}
+    .dish{grid-template-columns:60px 1fr;grid-template-areas:"ph text" "buy buy";row-gap:10px}
+    .dish .ph{grid-area:ph;width:60px;height:60px}
+    .dish__buy{grid-area:buy;justify-content:space-between;padding-left:76px}
+    .orderbar{padding-left:16px;gap:10px;font-size:.85rem}
+    .orderbar b{font-size:.95rem}
+  }
+  @media (prefers-reduced-motion:reduce){*{transition-duration:.001ms!important;animation:none!important}}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap top__in">
+    <span class="logo">Mahreen <span>Kitchen</span></span>
+    <nav aria-label="Primary">
+      <a href="#menu">Menu</a>
+      <a href="#catering">Catering</a>
+      <a href="#visit">Find us</a>
+    </nav>
+    <a class="top__cta" href="#menu">Preorder</a>
+  </div>
+</header>
+
+<main>
+  <section class="hero">
+    <div class="wrap hero__grid">
+      <div>
+        <p class="kicker">Halal · Melton South</p>
+        <h1>Fresh food,<br />made the way<br />you <em>remember</em> it.</h1>
+        <p class="lede">Biryani, curries, fresh naan and sweets — cooked through the day, open from 6am to 10pm, seven days.</p>
+        <div class="hero__acts">
+          <a class="btn btn--solid" href="#menu">See the menu</a>
+          <a class="btn btn--ghost" href="#visit">Find us</a>
+        </div>
+        <div class="hero__meta">
+          <span><b>80+</b> menu items</span>
+          <span><b>6am–10pm</b> daily</span>
+          <span><b>Pickup</b> &amp; preorder</span>
+        </div>
+      </div>
+      <div class="hero__shot">
+        <div class="ph">Your food photo</div>
+        <div class="stamp"><b>Open now</b> until 10pm</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="menu" id="menu">
+    <div class="wrap">
+      <div class="menu__head">
+        <div>
+          <p class="kicker">The menu</p>
+          <h2 class="h2">Everything, cooked today.</h2>
+        </div>
+        <p class="menu__note">Sample menu for the demo — item names and prices are placeholders. Your real 80+ items replace these.</p>
+      </div>
+
+      <div class="tabs" role="tablist" aria-label="Menu categories">
+        <button class="tab" role="tab" aria-selected="true" data-cat="mains">Mains</button>
+        <button class="tab" role="tab" aria-selected="false" data-cat="sides">Sides &amp; breads</button>
+        <button class="tab" role="tab" aria-selected="false" data-cat="drinks">Drinks</button>
+        <button class="tab" role="tab" aria-selected="false" data-cat="sweets">Sweets</button>
+      </div>
+
+      <div id="dishes">
+        <article class="dish" data-cat="mains">
+          <div class="ph">Dish</div>
+          <div>
+            <h3>Chicken biryani</h3>
+            <p>Long-grain rice, slow-cooked chicken, whole spices. Served with raita.</p>
+            <div class="tags"><span class="tag">Halal</span><span class="tag tag--hot">Popular</span></div>
+          </div>
+          <div class="dish__buy"><span class="dish__price">$18</span><button class="add" data-add aria-label="Add chicken biryani to preorder">+</button></div>
+        </article>
+        <article class="dish" data-cat="mains">
+          <div class="ph">Dish</div>
+          <div>
+            <h3>Lamb karahi</h3>
+            <p>Tomato, ginger, green chilli, finished with coriander.</p>
+            <div class="tags"><span class="tag">Halal</span><span class="tag">Spicy</span></div>
+          </div>
+          <div class="dish__buy"><span class="dish__price">$24</span><button class="add" data-add aria-label="Add lamb karahi to preorder">+</button></div>
+        </article>
+        <article class="dish" data-cat="mains">
+          <div class="ph">Dish</div>
+          <div>
+            <h3>Butter chicken</h3>
+            <p>Creamy tomato gravy, mild, good with naan or rice.</p>
+            <div class="tags"><span class="tag">Halal</span><span class="tag">Mild</span></div>
+          </div>
+          <div class="dish__buy"><span class="dish__price">$19</span><button class="add" data-add aria-label="Add butter chicken to preorder">+</button></div>
+        </article>
+        <article class="dish" data-cat="mains">
+          <div class="ph">Dish</div>
+          <div>
+            <h3>Chana masala</h3>
+            <p>Chickpeas, onion, cumin. Vegetarian and vegan.</p>
+            <div class="tags"><span class="tag">Vegan</span></div>
+          </div>
+          <div class="dish__buy"><span class="dish__price">$14</span><button class="add" data-add aria-label="Add chana masala to preorder">+</button></div>
+        </article>
+
+        <article class="dish" data-cat="sides" hidden>
+          <div class="ph">Dish</div>
+          <div>
+            <h3>Garlic naan</h3>
+            <p>Fresh from the tandoor, brushed with garlic butter.</p>
+            <div class="tags"><span class="tag">Fresh daily</span></div>
+          </div>
+          <div class="dish__buy"><span class="dish__price">$4</span><button class="add" data-add aria-label="Add garlic naan to preorder">+</button></div>
+        </article>
+        <article class="dish" data-cat="sides" hidden>
+          <div class="ph">Dish</div>
+          <div>
+            <h3>Samosa (2)</h3>
+            <p>Potato and pea, crisp pastry, mint chutney on the side.</p>
+            <div class="tags"><span class="tag">Vegetarian</span></div>
+          </div>
+          <div class="dish__buy"><span class="dish__price">$6</span><button class="add" data-add aria-label="Add samosas to preorder">+</button></div>
+        </article>
+        <article class="dish" data-cat="sides" hidden>
+          <div class="ph">Dish</div>
+          <div>
+            <h3>Cucumber raita</h3>
+            <p>Yoghurt, cucumber, mint. Cools everything down.</p>
+            <div class="tags"><span class="tag">Vegetarian</span></div>
+          </div>
+          <div class="dish__buy"><span class="dish__price">$4</span><button class="add" data-add aria-label="Add raita to preorder">+</button></div>
+        </article>
+
+        <article class="dish" data-cat="drinks" hidden>
+          <div class="ph">Drink</div>
+          <div>
+            <h3>Mango lassi</h3>
+            <p>Yoghurt, mango, a little cardamom. Cold.</p>
+            <div class="tags"><span class="tag">Vegetarian</span></div>
+          </div>
+          <div class="dish__buy"><span class="dish__price">$6</span><button class="add" data-add aria-label="Add mango lassi to preorder">+</button></div>
+        </article>
+        <article class="dish" data-cat="drinks" hidden>
+          <div class="ph">Drink</div>
+          <div>
+            <h3>Masala chai</h3>
+            <p>Black tea, milk, ginger and spice.</p>
+            <div class="tags"><span class="tag">Hot</span></div>
+          </div>
+          <div class="dish__buy"><span class="dish__price">$4</span><button class="add" data-add aria-label="Add masala chai to preorder">+</button></div>
+        </article>
+
+        <article class="dish" data-cat="sweets" hidden>
+          <div class="ph">Sweet</div>
+          <div>
+            <h3>Gulab jamun (3)</h3>
+            <p>Warm syrup dumplings, made in-house.</p>
+            <div class="tags"><span class="tag">Made here</span></div>
+          </div>
+          <div class="dish__buy"><span class="dish__price">$7</span><button class="add" data-add aria-label="Add gulab jamun to preorder">+</button></div>
+        </article>
+        <article class="dish" data-cat="sweets" hidden>
+          <div class="ph">Sweet</div>
+          <div>
+            <h3>Kheer</h3>
+            <p>Rice pudding, cardamom, pistachio.</p>
+            <div class="tags"><span class="tag">Vegetarian</span></div>
+          </div>
+          <div class="dish__buy"><span class="dish__price">$6</span><button class="add" data-add aria-label="Add kheer to preorder">+</button></div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="band" id="catering">
+    <div class="wrap band__grid">
+      <div>
+        <h2>Feeding forty?<br />Give us a day's notice.</h2>
+        <p>Trays, platters and full spreads for weddings, school events and shop openings. Tell us the headcount and we'll price it honestly.</p>
+        <a class="btn btn--solid" href="#visit">Ask about catering</a>
+      </div>
+      <div class="ph">Catering photo</div>
+    </div>
+  </section>
+
+  <section class="reviews">
+    <div class="wrap">
+      <p class="kicker">Reviews</p>
+      <h2 class="h2" style="margin-top:10px">Placeholder reviews</h2>
+      <div class="reviews__grid">
+        <article class="rev">
+          <div class="rev__stars" aria-hidden="true">★★★★★</div>
+          <p>Your real review goes here — paste one from Google when the site goes live.</p>
+          <span>Customer name</span>
+        </article>
+        <article class="rev">
+          <div class="rev__stars" aria-hidden="true">★★★★★</div>
+          <p>Second slot for a real review. Nothing on this demo is a real customer quote.</p>
+          <span>Customer name</span>
+        </article>
+        <article class="rev">
+          <div class="rev__stars" aria-hidden="true">★★★★★</div>
+          <p>Third slot. Swap in the review that actually sells the food.</p>
+          <span>Customer name</span>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="foot" id="visit">
+    <div class="wrap foot__grid">
+      <div>
+        <div class="logo">Mahreen <span>Kitchen</span></div>
+        <p>Halal kitchen — Melton South, Victoria.</p>
+      </div>
+      <div>
+        <h4>Find us</h4>
+        <p>26 Farrington Ave<br />Melton South VIC 3338</p>
+      </div>
+      <div>
+        <h4>Order</h4>
+        <p><a href="#">0420 483 361</a><br />6am–10pm, every day</p>
+      </div>
+    </div>
+  </section>
+</main>
+
+<div class="orderbar" id="orderbar" role="status" aria-live="polite">
+  <b id="orderCount">0 items</b>
+  <a class="btn" href="#">Preorder on WhatsApp</a>
+  <button class="orderbar__clear" id="clearOrder" type="button">Clear</button>
+</div>
+
+<div class="demo-badge">Demo · placeholder content</div>
+<a class="demo-chat" href="#" onclick="return false" aria-label="Chatbot placeholder, not wired up"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M21 11.5a8.5 8.5 0 0 1-12.3 7.6L3 21l1.9-5.7A8.5 8.5 0 1 1 21 11.5Z" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"/></svg><span>Chatbot</span></a>
+
+<script>
+  // menu tabs
+  const tabs = [...document.querySelectorAll('.tab')];
+  const dishes = [...document.querySelectorAll('.dish')];
+  function selectTab(cat) {
+    tabs.forEach(t => t.setAttribute('aria-selected', String(t.dataset.cat === cat)));
+    dishes.forEach(d => { d.hidden = d.dataset.cat !== cat; });
+  }
+  tabs.forEach((tab, i) => {
+    tab.addEventListener('click', () => selectTab(tab.dataset.cat));
+    tab.addEventListener('keydown', e => {
+      if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') return;
+      e.preventDefault();
+      const next = tabs[(i + (e.key === 'ArrowRight' ? 1 : tabs.length - 1)) % tabs.length];
+      next.focus(); selectTab(next.dataset.cat);
+    });
+  });
+
+  // preorder counter
+  let count = 0;
+  const bar = document.getElementById('orderbar');
+  const label = document.getElementById('orderCount');
+  function render() {
+    label.textContent = count + (count === 1 ? ' item' : ' items');
+    bar.classList.toggle('is-on', count > 0);
+  }
+  document.querySelectorAll('[data-add]').forEach(btn => {
+    btn.addEventListener('click', () => { count += 1; render(); });
+  });
+  document.getElementById('clearOrder').addEventListener('click', () => { count = 0; render(); });
+</script>
+</body>
+</html>

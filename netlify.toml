@@ -1,0 +1,19 @@
+# Netlify configuration — After School Sites
+#
+# The site is plain HTML/CSS/JS. The server-side pieces are:
+#   netlify/functions/chat.js         the chat widget (OPENAI_API_KEY)
+#   netlify/functions/heard.js       counts survey answers (Netlify Blobs)
+#   netlify/functions/heard-report.js emails the monthly survey summary
+#                                    (RESEND_API_KEY, runs on the 1st)
+# Set keys under: Project configuration → Environment variables.
+# Never commit a key.
+
+[build]
+  # Copies index.html, showcase.html, _redirects, assets/ and demos/ into dist/
+  # so package.json, node_modules and this config file are never published.
+  command = "node scripts/build.js"
+  publish = "dist"
+  functions = "netlify/functions"
+
+[functions]
+  node_bundler = "esbuild"
