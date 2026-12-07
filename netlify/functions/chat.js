@@ -57,7 +57,7 @@ const DEFAULT_VISITOR_LIMIT = 20;
 const DEFAULT_TOTAL_LIMIT = 150;
 
 const memory = new Map();
-let storePromise = null;
+let cachedStore = null;
 
 function caps() {
   const visitor = Number(process.env.CHAT_DAILY_LIMIT);
@@ -95,22 +95,25 @@ function visitorHash(event) {
     .slice(0, 32);
 }
 
-async function getStore() {
-  if (!storePromise) {
-    storePromise = (async function () {
-      try {
-        const { getStore } = require('@netlify/blobs');
-        try {
-          return getStore({ name: STORE_NAME, consistency: 'strong' });
-        } catch (err) {
-          return getStore(STORE_NAME);
-        }
-      } catch (err) {
-        return null;
-      }
-    })();
+/* Functions v1 (`exports.handler`) run in Netlify's Lambda compatibility
+   mode, which does not put the Blobs context in the environment. Without
+   connectLambda getStore() throws and the counters only live in memory.
+
+   Default (eventual) consistency on purpose: strong-consistency reads need
+   an uncachedEdgeURL that compatibility mode does not provide. */
+function openStore(event) {
+  if (cachedStore) return cachedStore;
+
+  try {
+    const { connectLambda, getStore } = require('@netlify/blobs');
+    if (event && event.blobs) connectLambda(event);
+    cachedStore = getStore(STORE_NAME);
+  } catch (err) {
+    console.error('[chat] blob store unavailable, counting in memory only:', err && err.message);
+    cachedStore = null;
   }
-  return storePromise;
+
+  return cachedStore;
 }
 
 async function readCount(store, key) {
@@ -143,7 +146,7 @@ async function takeQuota(event) {
   const day = today();
   const visitorKey = 'day:' + day + ':visitor:' + visitorHash(event);
   const siteKey = 'day:' + day + ':site';
-  const store = await getStore();
+  const store = openStore(event);
 
   const used = await readCount(store, visitorKey);
   const siteUsed = await readCount(store, siteKey);

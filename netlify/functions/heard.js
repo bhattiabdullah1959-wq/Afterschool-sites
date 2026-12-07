@@ -20,24 +20,27 @@ const { randomUUID } = require('node:crypto');
 const SOURCES = ['Flyer', 'Word of mouth', 'Google', 'Social media', 'Other'];
 const STORE_NAME = 'heard';
 
-let storePromise = null;
+let cachedStore = null;
 
-async function getStore() {
-  if (!storePromise) {
-    storePromise = (async function () {
-      try {
-        const { getStore } = require('@netlify/blobs');
-        try {
-          return getStore({ name: STORE_NAME, consistency: 'strong' });
-        } catch (err) {
-          return getStore(STORE_NAME);
-        }
-      } catch (err) {
-        return null;
-      }
-    })();
+/* Functions v1 (`exports.handler`) run in Netlify's Lambda compatibility
+   mode, which does not put the Blobs context in the environment. Without
+   connectLambda getStore() throws and every answer is silently dropped.
+
+   Default (eventual) consistency on purpose: strong-consistency reads need
+   an uncachedEdgeURL that compatibility mode does not provide. */
+function openStore(event) {
+  if (cachedStore) return cachedStore;
+
+  try {
+    const { connectLambda, getStore } = require('@netlify/blobs');
+    if (event && event.blobs) connectLambda(event);
+    cachedStore = getStore(STORE_NAME);
+  } catch (err) {
+    console.error('[heard] blob store unavailable:', err && err.message);
+    cachedStore = null;
   }
-  return storePromise;
+
+  return cachedStore;
 }
 
 /* Netlify runs the clock in UTC; the business day is Melbourne's. */
@@ -74,7 +77,7 @@ exports.handler = async function (event) {
     return reply(400, { error: 'Unknown option', allowed: SOURCES });
   }
 
-  const store = await getStore();
+  const store = openStore(event);
   if (!store) {
     return reply(503, { error: 'Storage is not available in this environment' });
   }

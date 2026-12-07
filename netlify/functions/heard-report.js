@@ -17,24 +17,27 @@
 const SOURCES = ['Flyer', 'Word of mouth', 'Google', 'Social media', 'Other'];
 const STORE_NAME = 'heard';
 
-let storePromise = null;
+let cachedStore = null;
 
-async function getStore() {
-  if (!storePromise) {
-    storePromise = (async function () {
-      try {
-        const { getStore } = require('@netlify/blobs');
-        try {
-          return getStore({ name: STORE_NAME, consistency: 'strong' });
-        } catch (err) {
-          return getStore(STORE_NAME);
-        }
-      } catch (err) {
-        return null;
-      }
-    })();
+/* Functions v1 (`exports.handler`) run in Netlify's Lambda compatibility
+   mode, which does not put the Blobs context in the environment. Without
+   connectLambda getStore() throws and the summary can never be built.
+
+   Default (eventual) consistency on purpose: strong-consistency reads need
+   an uncachedEdgeURL that compatibility mode does not provide. */
+function openStore(event) {
+  if (cachedStore) return cachedStore;
+
+  try {
+    const { connectLambda, getStore } = require('@netlify/blobs');
+    if (event && event.blobs) connectLambda(event);
+    cachedStore = getStore(STORE_NAME);
+  } catch (err) {
+    console.error('[heard-report] blob store unavailable:', err && err.message);
+    cachedStore = null;
   }
-  return storePromise;
+
+  return cachedStore;
 }
 
 /* The month that just ended, on Melbourne's calendar rather than UTC's. */
@@ -130,8 +133,8 @@ async function sendEmail(subject, text) {
 
 exports.config = { schedule: '0 9 1 * *' };
 
-exports.handler = async function () {
-  const store = await getStore();
+exports.handler = async function (event) {
+  const store = openStore(event);
   if (!store) {
     console.error('[heard-report] no blob store available; cannot build the summary');
     return { statusCode: 500, body: 'Storage unavailable' };
