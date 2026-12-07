@@ -5,10 +5,9 @@
    Runs at 09:00 UTC on the 1st, which is 7–8pm in Melbourne, and
    covers the month that just finished.
 
-     RESEND_API_KEY   required to send (resend.com, free tier)
-     SURVEY_TO        optional, defaults to bhattiabdullah1959@gmail.com
-     SURVEY_FROM      optional, defaults to Resend's test sender. Set a
-                      verified address once a domain exists.
+     EMAIL_USER         your Gmail address — required to send
+     EMAIL_APP_PASSWORD a Google App Password for that account — required
+     EMAIL_TO           optional, defaults to EMAIL_USER
 
    The votes themselves live in Netlify Blobs, so a month where the
    email fails is not lost — fix the key and the numbers are still here.
@@ -103,31 +102,62 @@ function render(title, counts, allTime) {
   return lines.join('\n');
 }
 
-async function sendEmail(subject, text) {
-  const apiKey = process.env.RESEND_API_KEY;
-  const to = process.env.SURVEY_TO || 'bhattiabdullah1959@gmail.com';
-  const from = process.env.SURVEY_FROM || 'After School Sites <onboarding@resend.dev>';
+/* ── sending ───────────────────────────────────────────────
+   Your own Gmail account posts the summary over SMTP, so there is no email
+   service to sign up for and no domain to verify. Google needs an App
+   Password, which is a separate 16-character password made for this — the
+   normal account password will not work over SMTP.
+   ──────────────────────────────────────────────────────── */
 
-  if (!apiKey) return { sent: false, reason: 'RESEND_API_KEY is not set' };
+let transporter = null;
+
+function mailer() {
+  if (transporter) return transporter;
+
+  const user = process.env.EMAIL_USER || '';
+  const pass = process.env.EMAIL_APP_PASSWORD || '';
+  if (!user || !pass) return null;
 
   try {
-    const res = await fetch('https://api.resend.com/emails', {
-      method: 'POST',
-      headers: {
-        Authorization: 'Bearer ' + apiKey,
-        'content-type': 'application/json'
-      },
-      body: JSON.stringify({ from: from, to: [to], subject: subject, text: text })
+    const nodemailer = require('nodemailer');
+    transporter = nodemailer.createTransport({
+      host: process.env.SMTP_HOST || 'smtp.gmail.com',
+      port: Number(process.env.SMTP_PORT) || 587,
+      secure: false,
+      /* Google shows the App Password as four groups of four; the spaces are
+         only for reading, so they are stripped before authenticating. */
+      auth: { user: user.trim(), pass: String(pass).replace(/\s+/g, '') },
+      connectionTimeout: 10000,
+      greetingTimeout: 10000
+    });
+  } catch (err) {
+    console.error('[heard-report] could not set up SMTP:', err && err.message);
+    return null;
+  }
+
+  return transporter;
+}
+
+async function sendEmail(subject, text) {
+  const user = process.env.EMAIL_USER || '';
+  const to = process.env.EMAIL_TO || user;
+  const transport = mailer();
+
+  if (!transport) {
+    return { sent: false, reason: 'EMAIL_USER / EMAIL_APP_PASSWORD are not set' };
+  }
+
+  try {
+    const info = await transport.sendMail({
+      from: '"After School Sites" <' + user + '>',
+      to: to,
+      subject: subject,
+      text: text
     });
 
-    if (!res.ok) {
-      const detail = await res.text();
-      return { sent: false, reason: 'Resend HTTP ' + res.status + ': ' + String(detail).slice(0, 300) };
-    }
-
-    return { sent: true, to: to };
+    return { sent: true, to: to, id: info && info.messageId };
   } catch (err) {
-    return { sent: false, reason: 'Resend request failed: ' + err.message };
+    return { sent: false, reason: 'SMTP ' + (err && err.message) };
   }
 }
 
