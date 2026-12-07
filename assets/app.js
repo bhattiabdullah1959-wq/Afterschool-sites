@@ -177,7 +177,6 @@
     var SKIP_KEY = 'ass.heard.skipped';
     var DELAY = 3000;
 
-    var card = survey.querySelector('.survey__card');
     var thanks = survey.querySelector('#surveyThanks');
     var options = Array.prototype.slice.call(survey.querySelectorAll('input[name="heard"]'));
     var timer = null;
@@ -218,9 +217,7 @@
       lastFocus = document.activeElement;
       survey.hidden = false;
       document.body.classList.add('has-survey');
-      var pick = survey.querySelector('input:checked') || options[0];
-      if (pick) pick.focus();
-      else if (card) card.focus();
+      (survey.querySelector('input:checked') || options[0]).focus();
     }
 
     function closeSurvey() {
@@ -250,14 +247,12 @@
         /* Counted server-side for the monthly email. If the site is still a
            drag-and-drop deploy there is no function to answer, and that is
            fine — the answer is already saved above either way. */
-        try {
-          fetch('/api/heard', {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({ source: answered }),
-            keepalive: true
-          }).catch(function () { /* offline or not deployed yet */ });
-        } catch (e) { /* ignore */ }
+        fetch('/api/heard', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ source: answered }),
+          keepalive: true
+        }).catch(function () { /* offline, or not deployed yet */ });
         if (thanks) thanks.textContent = 'Thanks — that tells me where to put the next flyer.';
         setTimeout(closeSurvey, 1100);
       });

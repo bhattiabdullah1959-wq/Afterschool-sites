@@ -89,5 +89,3 @@ exports.handler = async function (event) {
 
   return { statusCode: 204, headers: { 'cache-control': 'no-store' }, body: '' };
 };
-
-exports.SOURCES = SOURCES;

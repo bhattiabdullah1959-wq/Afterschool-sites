@@ -1,14 +1,19 @@
 /* ──────────────────────────────────────────────────────────
    /api/chat — server-side chat endpoint
 
-   The key is read from the environment, never from code:
-     OPENAI_API_KEY     (required only where nothing supplies one)
-     OPENAI_BASE_URL    (optional; Netlify's AI Gateway sets this)
-     OPENAI_MODEL       (optional, defaults to gpt-4o-mini)
+   Your own provider always wins over anything the host injects:
 
-   On Netlify the AI Gateway injects OPENAI_API_KEY and OPENAI_BASE_URL into
-   every function, so the chat runs with no key of your own and is billed in
-   Netlify credits. Anywhere else, set OPENAI_API_KEY yourself.
+     CHAT_API_KEY       your key — when set, this is the one used
+     CHAT_BASE_URL      its endpoint, e.g. https://openrouter.ai/api/v1
+     CHAT_MODEL         its model id, e.g. openai/gpt-4o-mini or auto
+
+   With no CHAT_API_KEY the function falls back to Netlify's AI Gateway,
+   which injects these into every function (no key needed, billed in Netlify
+   credits). Outside Netlify the same fallback reads them from your .env:
+
+     OPENAI_API_KEY
+     OPENAI_BASE_URL
+     OPENAI_MODEL       (optional, defaults to gpt-4o-mini)
 
    Daily caps so a public widget can't run up a bill:
      CHAT_DAILY_LIMIT   (optional, messages per visitor per day, default 20)
@@ -176,6 +181,30 @@ function limited(quota) {
   );
 }
 
+/* ── which provider answers ───────────────────────────────
+   CHAT_* cannot be shadowed: Netlify injects OPENAI_* into every function,
+   so relying on those names alone is how your own key silently stops being
+   used. Explicit names first, gateway second.
+   ──────────────────────────────────────────────────────── */
+
+function config() {
+  const ownKey = process.env.CHAT_API_KEY || '';
+  const ownBase = process.env.CHAT_BASE_URL || '';
+  const gatewayKey = process.env.OPENAI_API_KEY || '';
+  const gatewayBase = process.env.OPENAI_BASE_URL || '';
+  const own = Boolean(ownKey);
+
+  return {
+    key: own ? ownKey : gatewayKey,
+    base: String(own ? ownBase || 'https://api.openai.com/v1' : gatewayBase || 'https://api.openai.com/v1').replace(/\/+$/, ''),
+    model: process.env.CHAT_MODEL || process.env.OPENAI_MODEL || 'gpt-4o-mini',
+    /* Only the gateway serves part of a catalogue, so only the gateway gets
+       the "unknown model" retry. A 400 from your own endpoint is a real error
+       and should be visible rather than papered over with another model. */
+    retryModel: own ? '' : 'gpt-4o'
+  };
+}
+
 /* ── handler ───────────────────────────────────────────── */
 
 exports.handler = async function (event) {
@@ -183,8 +212,8 @@ exports.handler = async function (event) {
     return { statusCode: 405, body: JSON.stringify({ error: 'Method not allowed' }) };
   }
 
-  const key = process.env.OPENAI_API_KEY;
-  if (!key) {
+  const settings = config();
+  if (!settings.key) {
     return json(503, { error: 'Chat is not configured yet.' });
   }
 
@@ -214,18 +243,14 @@ exports.handler = async function (event) {
     return limited(quota);
   }
 
-  /* Netlify's AI Gateway points OPENAI_BASE_URL at its own endpoint; without it
-     (local dev, another host) the request goes straight to OpenAI. */
-  const base = String(process.env.OPENAI_BASE_URL || 'https://api.openai.com/v1').replace(/\/+$/, '');
-  const endpoint = base + '/chat/completions';
-  const requested = process.env.OPENAI_MODEL || 'gpt-4o-mini';
+  const endpoint = settings.base + '/chat/completions';
 
   function ask(model) {
     return fetch(endpoint, {
       method: 'POST',
       headers: {
         'content-type': 'application/json',
-        authorization: 'Bearer ' + key
+        authorization: 'Bearer ' + settings.key
       },
       body: JSON.stringify({
         model: model,
@@ -236,13 +261,11 @@ exports.handler = async function (event) {
     });
   }
 
-  let model = requested;
+  let model = settings.model;
   let res = await ask(model);
 
-  /* A gateway only serves part of each provider's catalogue, so an unavailable
-     model comes back as 400/404. One retry keeps the widget answering. */
-  if (!res.ok && (res.status === 400 || res.status === 404) && model !== 'gpt-4o') {
-    model = 'gpt-4o';
+  if (!res.ok && settings.retryModel && (res.status === 400 || res.status === 404)) {
+    model = settings.retryModel;
     res = await ask(model);
   }
 
