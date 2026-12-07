@@ -1,0 +1,8 @@
+.env
+.env.local
+dist/
+artifacts/
+shots/
+*.zip
+node_modules/
+.DS_Store
