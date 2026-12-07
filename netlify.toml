@@ -4,7 +4,7 @@
 #   netlify/functions/chat.js         the chat widget (OPENAI_API_KEY)
 #   netlify/functions/heard.js       counts survey answers (Netlify Blobs)
 #   netlify/functions/heard-report.js emails the monthly survey summary
-#                                    (RESEND_API_KEY, runs on the 1st)
+#                                    (EMAIL_USER + EMAIL_APP_PASSWORD, 1st)
 # Set keys under: Project configuration → Environment variables.
 # Never commit a key.
 
