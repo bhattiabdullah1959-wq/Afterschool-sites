@@ -1,0 +1,21 @@
+AFTER SCHOOL SITES — upload pack
+================================
+
+1. Unzip this file.
+2. Put every item, at the same paths, into the root of your GitHub repo.
+   Do not put them in a subfolder.
+3. Netlify builds the site from netlify.toml:
+     build command  node scripts/build.js
+     publish folder dist
+     functions      netlify/functions
+4. Set these in Netlify: Project configuration -> Environment variables
+     CHAT_API_KEY        your chat provider key
+     CHAT_BASE_URL       e.g. https://openrouter.ai/api/v1
+     CHAT_MODEL          e.g. openai/gpt-4o-mini
+     EMAIL_USER          your Gmail address
+     EMAIL_APP_PASSWORD  Google App Password for that account
+   Never put a key in a file or in the repo.
+
+Pages: index.html (home), showcase.html (examples)
+Demos: demos/*.html (after), demos/before/*.html (before)
+Functions: chat, heard (survey), heard-report (monthly email, 1st at 7-8pm)

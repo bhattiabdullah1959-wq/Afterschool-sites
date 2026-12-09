@@ -33,7 +33,7 @@
   launch.innerHTML =
     '<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true">' +
     '<path d="M21 11.5a8.5 8.5 0 0 1-12.3 7.6L3 21l1.9-5.7A8.5 8.5 0 1 1 21 11.5Z" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"/></svg>' +
-    '<span>Ask about a site</span>';
+    '<span>Ask Schola</span>';
 
   var panel = document.createElement('div');
   panel.className = 'chat-panel';
@@ -43,7 +43,7 @@
   panel.innerHTML =
     '<div class="chat-head">' +
       '<span class="chat-head__dot" aria-hidden="true"></span>' +
-      '<div><b>Schola</b><span>Ask about a site — real answers, not a bot farm</span></div>' +
+      '<div><b>Schola</b><span>Prices, builds and the launch offer — answered properly</span></div>' +
       '<button class="chat-close" type="button" aria-label="Close chat">&times;</button>' +
     '</div>' +
     '<div class="chat-log" id="chatLog" role="log" aria-live="polite" aria-relevant="additions"></div>' +
@@ -118,6 +118,21 @@
     panel.classList.remove('is-open');
     launch.setAttribute('aria-expanded', 'false');
     launch.focus();
+  }
+
+  /* Tuck the launcher away while the work previews are on screen, so it
+     never sits over the bottom-right card. It comes back after. */
+  var zones = [document.getElementById('work'), document.querySelector('.ex-list')].filter(Boolean);
+  if (zones.length && 'IntersectionObserver' in window) {
+    var covering = new Set();
+    var zoneIO = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) {
+        if (e.isIntersecting && e.intersectionRatio > 0.1) covering.add(e.target);
+        else covering.delete(e.target);
+      });
+      launch.classList.toggle('is-tucked', covering.size > 0);
+    }, { threshold: [0, 0.1, 0.4] });
+    zones.forEach(function (z) { zoneIO.observe(z); });
   }
 
   launch.addEventListener('click', function () {

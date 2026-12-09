@@ -1,662 +1,689 @@
 <!DOCTYPE html>
-<!--
-  AFTER SCHOOL SITES — status before you go live:
-  1. BRAND NAME  → keeping "After School Sites" / "afterschoolsites"
-  2. EMAIL       → bhattiabdullah1959@gmail.com (live — change if you get a domain email)
-  3. WHATSAPP    → wa.me/61493326059 · phone 0493 326 059 (tel:+61493326059) — live
-  4. LOCATION    → Melton South
--->
 <html lang="en-AU">
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
-<title>After School Sites — Websites for local business, built properly</title>
-<meta name="description" content="Fast, sharp, mobile-first websites for local businesses in Melton South and Melbourne's west. Menus, preorders, chatbots, hosting and care plans. Agency quality, without the agency invoice." />
-<meta property="og:title" content="After School Sites — Websites for local business" />
+<title>After School Sites — a website that earns its keep</title>
+<meta name="description" content="Fast, sharp, mobile-first websites for local businesses in Melton South and Melbourne's west. Menus, preorders, Schola the chatbot, hosting and care plans. Agency quality, without the agency invoice." />
+<meta property="og:title" content="After School Sites — websites for local business" />
 <meta property="og:description" content="Agency quality websites for local businesses, built by a high school student who has to get it right." />
 <meta property="og:type" content="website" />
+<meta name="theme-color" content="#f2ece0" />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..800;1,9..144,300..800&amp;family=Instrument+Sans:ital,wght@0,400..600;1,400..600&amp;display=swap" rel="stylesheet" />
 <link rel="stylesheet" href="assets/styles.css" />
 <link rel="stylesheet" href="assets/chat.css" />
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230b0b0d'/%3E%3Cpath d='M9 22 16 9l7 13' stroke='%23ff6b35' stroke-width='2.5' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E" />
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23f2ece0'/%3E%3Cpath d='M8 24 16 8l8 16' stroke='%2317140e' stroke-width='2.2' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3Ccircle cx='16' cy='25' r='2' fill='%23b23c1d'/%3E%3C/svg%3E" />
+<script>document.documentElement.classList.add('js');</script>
 </head>
 <body>
 
+<div class="veil is-intro" id="veil" aria-hidden="true"></div>
 <div class="grain" aria-hidden="true"></div>
-<div class="spotlight" aria-hidden="true"></div>
 
-<header class="nav" id="nav">
-  <div class="nav__inner">
-    <a class="brand" href="#top" aria-label="After School Sites home">
-      <span class="brand__mark" aria-hidden="true">
-        <svg viewBox="0 0 32 32" width="26" height="26"><path d="M8 23 16 8l8 15" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
-      </span>
-      <span class="brand__text">after school<em>sites</em></span>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="head" id="head">
+  <div class="wrap head__in">
+    <a class="wordmark" href="#top" aria-label="After School Sites — home">
+      <b>after&nbsp;school</b><em>sites</em>
     </a>
-    <nav class="nav__links" aria-label="Primary">
+    <nav class="nav" id="navLinks" aria-label="Primary">
       <a href="#work">Work</a>
       <a href="showcase.html">Examples</a>
       <a href="#design">Design</a>
       <a href="#pricing">Pricing</a>
       <a href="#about">About</a>
       <a href="#faq">FAQ</a>
+      <a class="btn btn--solid btn--sm nav__cta" href="#contact" data-survey>Start a project</a>
     </nav>
-    <a class="btn btn--sm btn--solid nav__cta" id="startProject" data-survey href="#contact">Start a project</a>
-    <button class="nav__toggle" id="navToggle" aria-label="Menu" aria-expanded="false">
+    <a class="btn btn--solid btn--sm head__cta" href="#contact" data-survey>Start a project</a>
+    <button class="menu-btn" id="navToggle" aria-label="Menu" aria-expanded="false" aria-controls="navLinks">
       <span></span><span></span>
     </button>
   </div>
 </header>
 
-<main id="top">
+<main id="main">
 
-  <!-- ── HERO ─────────────────────────────────────────────── -->
-  <section class="hero">
-    <div class="hero__glow" aria-hidden="true"></div>
+  <!-- ── HERO ──────────────────────────────────────────── -->
+  <section class="hero" id="top">
     <div class="wrap hero__grid">
       <div class="hero__copy">
-        <p class="eyebrow reveal">
-          <span class="dot"></span> Melton South · local business websites
-        </p>
-        <h1 class="display reveal" data-delay="1">
+        <p class="kicker rise">Melton South · websites for local business</p>
+        <h1 class="display rise" data-delay="1">
           Your business deserves a site that
-          <em>actually works.</em>
+          <span class="ink-underline">actually works.
+            <svg viewBox="0 0 300 12" preserveAspectRatio="none" aria-hidden="true"><path d="M2 8.5C58 3.5 122 2.8 176 5.2c35 1.5 74 3.6 122 1.4"/></svg>
+          </span>
         </h1>
-        <p class="lede reveal" data-delay="2">
+        <p class="lede rise" data-delay="2">
           Fast, sharp, mobile-first websites for local businesses — menus, preorders,
           chat, the lot. I'm a high school student, so you get the quality of an agency
           without the invoice that comes with one.
         </p>
-        <div class="hero__actions reveal" data-delay="3">
+        <div class="hero__actions rise" data-delay="3">
           <a class="btn btn--solid" href="#pricing">
             See pricing
-            <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            <svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
           </a>
-          <a class="btn btn--ghost" href="#contact" data-survey>Message me</a>
+          <a class="btn" href="#contact" data-survey>Message me</a>
         </div>
-        <ul class="hero__trust reveal" data-delay="4">
-          <li><strong>3–6 days</strong> to launch</li>
-          <li><strong>50/50</strong> payment split</li>
-          <li><strong>No lock-in</strong> contracts</li>
+        <ul class="hero__facts rise" data-delay="4">
+          <li><b>3–6 days</b> to launch</li>
+          <li><b>50/50</b> payment split</li>
+          <li><b>No lock-in</b> contracts</li>
         </ul>
       </div>
 
-      <div class="hero__visual reveal" data-delay="2">
-        <div class="mock" id="mock">
-          <div class="mock__bar">
-            <span class="mock__dots"><i></i><i></i><i></i></span>
-            <span class="mock__url">
-              <svg viewBox="0 0 24 24" width="11" height="11" aria-hidden="true"><path d="M7 11V8a5 5 0 0 1 10 0v3M6 11h12v9H6z" fill="none" stroke="currentColor" stroke-width="2"/></svg>
-              mahreenkitchen.com.au
-            </span>
+      <div class="hero__art rise" data-delay="2">
+        <span class="tape tape--tl" aria-hidden="true"></span>
+        <div class="frame">
+          <div class="frame__bar">
+            <span class="frame__dots" aria-hidden="true"><i></i><i></i><i></i></span>
+            <span class="frame__url">mahreenkitchen.com.au</span>
+            <span class="frame__live">live</span>
           </div>
-          <div class="mock__body">
-            <div class="mock__nav">
-              <span class="mock__logo">Mahreen Kitchen</span>
+          <div class="mock" aria-hidden="true">
+            <div class="mock__top">
+              <span class="mock__logo">Mahreen <em>Kitchen</em></span>
               <span class="mock__links"><i></i><i></i><i></i></span>
             </div>
             <div class="mock__hero">
-              <p class="mock__kicker">Halal · Melton South</p>
-              <h3>Fresh food,<br />made the way<br />you remember it.</h3>
-              <span class="mock__pill">Preorder on WhatsApp</span>
+              <div>
+                <p class="mock__kicker">Halal · Melton South</p>
+                <p class="mock__h">Fresh food,<br />made the way<br />you <em>remember</em> it.</p>
+                <p class="mock__p">Biryani, curries, fresh naan and sweets — cooked through the day.</p>
+                <span class="mock__pill">Preorder on WhatsApp</span>
+              </div>
+              <div class="mock__plate"></div>
             </div>
-            <div class="mock__cards">
-              <div class="mock__card"><b>80+</b><span>menu items</span></div>
-              <div class="mock__card"><b>6–10</b><span>open daily</span></div>
-              <div class="mock__card"><b>5.0</b><span>Google rated</span></div>
+            <div class="mock__rows">
+              <div class="mock__row"><b>Chicken biryani</b><i></i><span>$18</span></div>
+              <div class="mock__row"><b>Lamb karahi</b><i></i><span>$24</span></div>
+              <div class="mock__row"><b>Garlic naan</b><i></i><span>$4</span></div>
             </div>
           </div>
         </div>
-
-        <div class="float float--a" aria-hidden="true">
-          <span class="float__k">Build</span><span class="float__v">$770</span>
+        <div class="phone" aria-hidden="true">
+          <iframe src="demos/kitchen.html" title="" loading="lazy" scrolling="no" tabindex="-1"></iframe>
         </div>
-        <div class="float float--b" aria-hidden="true">
-          <span class="float__k">Care + Chat</span><span class="float__v">$49<span>/mo</span></span>
-        </div>
-        <div class="float float--c" aria-hidden="true">
-          <span class="pip"></span><span class="float__k">Live in 4 days</span>
-        </div>
+        <p class="hero__caption">The same page on a phone. Mahreen Kitchen — four days once I had their menu and photos.</p>
       </div>
     </div>
 
-    <div class="marquee" aria-hidden="true">
-      <div class="marquee__track">
-        <span>Menus</span><i>·</i><span>Preorders</span><i>·</i><span>Chatbots</span><i>·</i><span>Google Business Profile</span><i>·</i><span>Hosting</span><i>·</i><span>Backups</span><i>·</i><span>Security updates</span><i>·</i><span>Catering pages</span><i>·</i><span>Mobile-first</span><i>·</i><span>Fast</span><i>·</i>
-        <span>Menus</span><i>·</i><span>Preorders</span><i>·</i><span>Chatbots</span><i>·</i><span>Google Business Profile</span><i>·</i><span>Hosting</span><i>·</i><span>Backups</span><i>·</i><span>Security updates</span><i>·</i><span>Catering pages</span><i>·</i><span>Mobile-first</span><i>·</i><span>Fast</span><i>·</i>
+    <div class="band" aria-hidden="true">
+      <div class="band__track">
+        <span class="band__set">
+          <span>Menus</span><i>·</i><span>Preorders</span><i>·</i><span>Schola chat</span><i>·</i><span>Google profile</span><i>·</i><span>Hosting</span><i>·</i><span>Backups</span><i>·</i>
+        </span>
+        <span class="band__set">
+          <span>Menus</span><i>·</i><span>Preorders</span><i>·</i><span>Schola chat</span><i>·</i><span>Google profile</span><i>·</i><span>Hosting</span><i>·</i><span>Backups</span><i>·</i>
+        </span>
       </div>
     </div>
   </section>
 
-  <!-- ── WHAT YOU GET ─────────────────────────────────────── -->
+  <!-- ── 01 THE BUILD ──────────────────────────────────── -->
   <section class="section" id="what">
-    <div class="wrap">
-      <div class="section__head">
-        <p class="eyebrow reveal"><span class="dot"></span> The build</p>
-        <h2 class="h2 reveal" data-delay="1">Everything a local business<br />actually needs. Nothing it doesn't.</h2>
-        <p class="lede lede--narrow reveal" data-delay="2">
-          No bloated page builders. No subscription traps. A site that loads in under two
-          seconds, looks right on a phone, and makes it obvious how to order from you.
-        </p>
-      </div>
-
-      <div class="cards">
-        <article class="card reveal">
-          <span class="card__icon" aria-hidden="true">
-            <svg viewBox="0 0 24 24"><rect x="6" y="2.5" width="12" height="19" rx="2.5" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M10.5 18.5h3" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
-          </span>
-          <h3>Mobile-first, always</h3>
-          <p>Most of your customers find you on a phone. Every page is designed at phone width first, then scaled up — not the other way around.</p>
-        </article>
-        <article class="card reveal" data-delay="1">
-          <span class="card__icon" aria-hidden="true">
-            <svg viewBox="0 0 24 24"><path d="M13 2 4.5 13.5H11l-1 8.5 8.5-11.5H12z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></svg>
-          </span>
-          <h3>Fast enough to matter</h3>
-          <p>Hand-written, lightweight, no plugin soup. Under two seconds on a normal connection, which is the difference between a booking and a bounce.</p>
-        </article>
-        <article class="card reveal" data-delay="2">
-          <span class="card__icon" aria-hidden="true">
-            <svg viewBox="0 0 24 24"><path d="M4 5.5h16M4 12h16M4 18.5h10" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
-          </span>
-          <h3>Menus and catalogues</h3>
-          <p>Full categorised menus with prices, dietary tags and photos, plus an admin note sheet so you can tell me what changed in one message.</p>
-        </article>
-        <article class="card reveal" data-delay="3">
-          <span class="card__icon" aria-hidden="true">
-            <svg viewBox="0 0 24 24"><path d="M21 11.5a8.5 8.5 0 0 1-12.3 7.6L3 21l1.9-5.7A8.5 8.5 0 1 1 21 11.5Z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></svg>
-          </span>
-          <h3>Schola answers</h3>
-          <p>Schola — Latin for school — is trained on your menu, hours, address and policies, so after-hours questions get answered instead of going silent. Escalates to your WhatsApp when it should. Free for the first six months from the day it goes live; after that it runs on the Care + Chat plan.</p>
-        </article>
-        <article class="card reveal" data-delay="4">
-          <span class="card__icon" aria-hidden="true">
-            <svg viewBox="0 0 24 24"><path d="M12 21s7-6.1 7-11a7 7 0 1 0-14 0c0 4.9 7 11 7 11Z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><circle cx="12" cy="10" r="2.4" fill="none" stroke="currentColor" stroke-width="1.7"/></svg>
-          </span>
-          <h3>Found on Google</h3>
-          <p>Google Business Profile set up properly, correct hours and pin, and your site wired into it. Free traffic most local businesses never claim.</p>
-        </article>
-        <article class="card reveal" data-delay="5">
-          <span class="card__icon" aria-hidden="true">
-            <svg viewBox="0 0 24 24"><path d="M12 3l7.5 3.5v5.2c0 4.6-3.2 8-7.5 9.3-4.3-1.3-7.5-4.7-7.5-9.3V6.5Z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="M8.8 12.2l2.2 2.2 4.2-4.4" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
-          </span>
-          <h3>Owned, not rented</h3>
-          <p>The domain goes in your name from day one. If you ever leave, the site and the domain stay yours — no hostage situation, no export fee.</p>
-        </article>
-      </div>
-    </div>
-  </section>
-
-  <!-- ── CASE STUDY ───────────────────────────────────────── -->
-  <section class="section section--work" id="work">
-    <div class="wrap">
-      <div class="work__grid">
-        <div class="work__copy">
-          <p class="eyebrow reveal"><span class="dot"></span> Live, not a mockup</p>
-          <h2 class="h2 reveal" data-delay="1">Mahreen Kitchen.</h2>
-          <p class="lede reveal" data-delay="2">
-            A halal kitchen in Melton South with more than 80 menu items, a 6am start, and
-            no website. They were taking every order through a group chat.
-          </p>
-          <p class="body reveal" data-delay="3">
-            Now there's a proper menu, a preorder flow that lands straight in WhatsApp,
-            a chatbot answering the same six questions all day, and a Google profile that
-            actually shows the right hours.
-          </p>
-          <ul class="ticks reveal" data-delay="4">
-            <li>80+ item menu, categorised and priced</li>
-            <li>Preorder straight to WhatsApp</li>
-            <li>Chatbot for hours, menu and catering questions</li>
-            <li>Google Business Profile cleaned up</li>
-          </ul>
-          <a class="btn btn--ghost reveal" data-delay="5" href="https://mahreenkitchen.netlify.app" target="_blank" rel="noopener">
-            View the live site
-            <svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
-          </a>
-        </div>
-
-        <div class="work__panel reveal" data-delay="2">
-          <div class="work__stat">
-            <b data-count="4">0</b><span>days from brief to live</span>
-          </div>
-          <div class="work__stat">
-            <b data-count="80" data-suffix="+">0</b><span>menu items published</span>
-          </div>
-          <div class="work__stat">
-            <b data-count="6" data-suffix="–10">0</b><span>open daily, shown correctly</span>
-          </div>
-          <div class="work__quote">
-            <p>"One site, done properly, in less time than it took to get an agency quote."</p>
-            <span>— first build, Melton South</span>
-          </div>
-        </div>
-      </div>
-
-      <p class="work__more reveal" data-delay="3">
-        Mahreen is the real one. There are four more previews — a salon, an electrician,
-        a shop and a full booking flow.
-        <a href="showcase.html">See all five previews →</a>
-      </p>
-    </div>
-  </section>
-
-  <!-- ── PRICING ──────────────────────────────────────────── -->
-  <section class="section section--pricing" id="pricing">
-    <div class="wrap">
-      <div class="section__head section__head--center">
-        <p class="eyebrow reveal"><span class="dot"></span> Pricing</p>
-        <h2 class="h2 reveal" data-delay="1">One build fee. One small monthly.<br />No surprises.</h2>
-        <p class="lede lede--narrow reveal" data-delay="2">
-          Half to start, half when it goes live. Lite — the lowest care plan — is free for the
-          first three months, so you can see whether it's worth keeping before you keep paying.
-        </p>
-      </div>
-
-      <aside class="offer reveal" aria-labelledby="launch-offer-title">
-        <div class="offer__copy">
-          <p class="offer__k">Launch offer — first 5 only, until 31 January</p>
-          <h3 class="offer__title" id="launch-offer-title">The first 5 businesses get the Food &amp; Hospitality site free.</h3>
-          <p class="offer__body">
-            The full build from the $770 tier — menu or service list, gallery, opening hours,
-            map and enquiry form — at no charge. One free site per business, first five to say yes.
-            The offer closes on 31 January, or when the fifth site is claimed — whichever comes first.
-            And every new site gets the Lite care plan free for the first three months.
-          </p>
-        </div>
-        <div class="offer__badge">
-          <p class="offer__free">Free</p>
-          <p class="offer__note">first 5 · one per business · ends 31 Jan</p>
-        </div>
+    <div class="wrap sec">
+      <aside class="sec__margin" aria-hidden="true">
+        <span class="sec__num">01</span>
+        <span class="sec__rule"></span>
+        <span class="sec__tag">The build</span>
       </aside>
+      <div class="sec__body">
+        <div class="sec__head">
+          <p class="label rise">What you actually get</p>
+          <h2 class="h2 rise" data-delay="1">Everything a local business needs.<br />Nothing it doesn't.</h2>
+          <p class="lede rise" data-delay="2">
+            No bloated page builders. No subscription traps. A site that loads in under two
+            seconds, looks right on a phone, and makes it obvious how to order from you.
+          </p>
+        </div>
 
-      <div class="builds">
-        <article class="build reveal">
-          <div class="build__top">
-            <h3>Starter</h3>
-            <p class="build__price"><span>$</span>490</p>
-            <p class="build__note">2–3 days</p>
+        <div class="specs">
+          <article class="spec rise">
+            <span class="spec__n">01</span>
+            <h3>Mobile-first, always</h3>
+            <p>Most of your customers find you on a phone. Every page is designed at phone width first, then scaled up — not the other way around.</p>
+          </article>
+          <article class="spec rise">
+            <span class="spec__n">02</span>
+            <h3>Fast enough to matter</h3>
+            <p>No 12 MB PDF to download on a patchy signal. The menu is a page: it opens on a phone, every dish is tappable, and the order button is one tap away.</p>
+          </article>
+          <article class="spec rise">
+            <span class="spec__n">03</span>
+            <h3>Menus and catalogues</h3>
+            <p>Full categorised menus with prices, dietary tags and photos, plus an admin note sheet so you can tell me what changed in one message.</p>
+          </article>
+          <article class="spec rise">
+            <span class="spec__n">04</span>
+            <h3>Schola answers</h3>
+            <p>Schola — Latin for school — is trained on your menu, hours, address and policies, so after-hours questions get answered instead of going silent. Escalates to your WhatsApp when it should. Free for the first six months from the day it goes live; after that it runs on the Care + Chat plan.</p>
+          </article>
+          <article class="spec rise">
+            <span class="spec__n">05</span>
+            <h3>Found on Google</h3>
+            <p>Google Business Profile set up properly, correct hours and pin, and your site wired into it. Free traffic most local businesses never claim.</p>
+          </article>
+          <article class="spec rise">
+            <span class="spec__n">06</span>
+            <h3>Owned, not rented</h3>
+            <p>The domain goes in your name from day one. Cancel a care plan and the site and domain stay yours; hosting moves to an account you control.</p>
+          </article>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── 02 WORK ───────────────────────────────────────── -->
+  <section class="section" id="work">
+    <div class="wrap sec">
+      <aside class="sec__margin" aria-hidden="true">
+        <span class="sec__num">02</span>
+        <span class="sec__rule"></span>
+        <span class="sec__tag">The work</span>
+      </aside>
+      <div class="sec__body">
+        <div class="sec__head">
+          <p class="label rise">Five real sites, one of them a client</p>
+          <h2 class="h2 rise" data-delay="1">Five sites, all of them<br />working right now.</h2>
+          <p class="lede rise" data-delay="2" style="margin-top:18px">
+            Small previews of the real builds — the menu tabs switch, the filters filter,
+            the booking flow books. Click any one to open it full size.
+          </p>
+        </div>
+
+        <ul class="tiles">
+          <li class="tile tile--wide rise">
+            <a class="tile__link" href="demos/kitchen.html">
+              <span class="tile__chrome" aria-hidden="true"><i></i><i></i><i></i><b>mahreenkitchen.com.au</b><em>Real client</em></span>
+              <span class="tile__screen"><iframe src="demos/kitchen.html" title="Mahreen Kitchen, full size" loading="lazy" scrolling="no" tabindex="-1" aria-hidden="true"></iframe></span>
+              <span class="tile__meta"><b>Mahreen Kitchen</b><span>Food &amp; hospitality · 80+ items, preorders to WhatsApp</span></span>
+            </a>
+          </li>
+          <li class="tile rise" data-delay="1">
+            <a class="tile__link" href="demos/salon.html">
+              <span class="tile__chrome" aria-hidden="true"><i></i><i></i><i></i><b>fernandfade.com.au</b><em>Demo</em></span>
+              <span class="tile__screen"><iframe src="demos/salon.html" title="Fern &amp; Fade, full size" loading="lazy" scrolling="no" tabindex="-1" aria-hidden="true"></iframe></span>
+              <span class="tile__meta"><b>Fern &amp; Fade</b><span>Salon · services, enquiry</span></span>
+            </a>
+          </li>
+          <li class="tile rise" data-delay="2">
+            <a class="tile__link" href="demos/electrician.html">
+              <span class="tile__chrome" aria-hidden="true"><i></i><i></i><i></i><b>brightlineelectrical.com.au</b><em>Demo</em></span>
+              <span class="tile__screen"><iframe src="demos/electrician.html" title="Brightline Electrical, full size" loading="lazy" scrolling="no" tabindex="-1" aria-hidden="true"></iframe></span>
+              <span class="tile__meta"><b>Brightline</b><span>Trades · suburb checker</span></span>
+            </a>
+          </li>
+          <li class="tile rise" data-delay="3">
+            <a class="tile__link" href="demos/shop.html">
+              <span class="tile__chrome" aria-hidden="true"><i></i><i></i><i></i><b>paperlane.com.au</b><em>Demo</em></span>
+              <span class="tile__screen"><iframe src="demos/shop.html" title="Paper Lane, full size" loading="lazy" scrolling="no" tabindex="-1" aria-hidden="true"></iframe></span>
+              <span class="tile__meta"><b>Paper Lane</b><span>Retail · filters and bag</span></span>
+            </a>
+          </li>
+          <li class="tile rise" data-delay="4">
+            <a class="tile__link" href="demos/booking.html">
+              <span class="tile__chrome" aria-hidden="true"><i></i><i></i><i></i><b>rivergumstudio.com.au</b><em>Demo</em></span>
+              <span class="tile__screen"><iframe src="demos/booking.html" title="Rivergum Skin Studio, full size" loading="lazy" scrolling="no" tabindex="-1" aria-hidden="true"></iframe></span>
+              <span class="tile__meta"><b>Rivergum</b><span>Custom · booking flow</span></span>
+            </a>
+          </li>
+        </ul>
+
+        <p class="tiles__fine rise">
+          <span>Mahreen Kitchen is the one real client — four days from brief to live, sample prices. The other four are demos for businesses that don’t exist.</span>
+          <a class="link" href="showcase.html">See all five before and after <svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── 03 PRICING ────────────────────────────────────── -->
+  <section class="section" id="pricing">
+    <div class="wrap sec">
+      <aside class="sec__margin" aria-hidden="true">
+        <span class="sec__num">03</span>
+        <span class="sec__rule"></span>
+        <span class="sec__tag">Pricing</span>
+      </aside>
+      <div class="sec__body">
+        <div class="sec__head">
+          <p class="label rise">One build fee, one small monthly</p>
+          <h2 class="h2 rise" data-delay="1">No surprises on<br />the invoice.</h2>
+          <p class="lede rise" data-delay="2">
+            Half to start, half when it goes live, and the site is yours either way. The clock
+            starts when I have your words and photos — not when you pay the deposit.
+          </p>
+        </div>
+
+        <aside class="coupon rise" aria-labelledby="launch-offer-title">
+          <div>
+            <p class="coupon__k">Launch offer — first 5 only, until 31 January 2027</p>
+            <h3 id="launch-offer-title">The first 5 businesses get a Starter site free.</h3>
+            <p class="coupon__body" style="margin-top:12px">
+              The one-page build from the $490 tier — hours, location, phone and WhatsApp, a menu
+              or services list, gallery and enquiry buttons — at no charge. One free site per
+              business, first five to say yes. The offer closes on 31 January 2027, or when the
+              fifth site is claimed — whichever comes first.
+            </p>
           </div>
-          <ul class="ticks ticks--sm">
-            <li>One-page site</li>
-            <li>Hours, location, phone, WhatsApp</li>
-            <li>Menu or services list</li>
-            <li>Gallery and enquiry buttons</li>
-            <li>Google-ready basics</li>
-          </ul>
-          <a class="btn btn--ghost btn--full" href="#contact">Start here</a>
-        </article>
+          <div class="coupon__stamp" aria-hidden="true">
+            <b>Free</b>
+            <span>first five<br />one per business<br />ends 31 Jan 2027</span>
+          </div>
+        </aside>
 
-        <article class="build build--feature reveal" data-delay="1">
-          <span class="tag">Most builds</span>
-          <div class="build__top">
+        <div class="builds">
+          <article class="build rise">
+            <span class="build__tag build__tag--ghost">01 · Starter</span>
+            <h3>One page, done well</h3>
+            <p class="build__price"><sup>$</sup>490</p>
+            <p class="build__note">3–4 days · free for the first five</p>
+            <ul class="ticks ticks--sm">
+              <li>One-page site</li>
+              <li>Hours, location, phone, WhatsApp</li>
+              <li>Menu or services list</li>
+              <li>Gallery and enquiry buttons</li>
+              <li>Google-ready basics</li>
+              <li>Schola chat — free for the first 6 months</li>
+            </ul>
+            <a class="btn btn--full" href="#contact" data-survey>Start here</a>
+          </article>
+
+          <article class="build build--feature rise" data-delay="1">
+            <span class="build__tag">02 · Most builds</span>
             <h3>Food &amp; hospitality</h3>
-            <p class="build__price"><span>$</span>770</p>
+            <p class="build__price"><sup>$</sup>770</p>
             <p class="build__note">4–6 days</p>
-          </div>
-          <ul class="ticks ticks--sm">
-            <li>Everything in Starter</li>
-            <li>Full categorised menu, 80+ items</li>
-            <li>Preorder flow to WhatsApp</li>
-            <li>Chatbot, trained on your menu — free 6 months from go-live</li>
-            <li>Reviews and catering section</li>
-            <li>Google Business Profile set up</li>
-          </ul>
-          <a class="btn btn--solid btn--full" href="#contact">Ask about this</a>
-        </article>
+            <ul class="ticks ticks--sm">
+              <li>Everything in Starter</li>
+              <li>Full categorised menu, 80+ items</li>
+              <li>Preorder flow to WhatsApp</li>
+              <li>Schola, trained on your menu — free 6 months from go-live</li>
+              <li>Reviews and catering section</li>
+              <li>Google Business Profile set up</li>
+            </ul>
+            <a class="btn btn--solid btn--full" href="#contact" data-survey>Ask about this</a>
+          </article>
 
-        <article class="build reveal" data-delay="2">
-          <div class="build__top">
-            <h3>Custom</h3>
-            <p class="build__price"><span>from $</span>1,400</p>
+          <article class="build rise" data-delay="2">
+            <span class="build__tag build__tag--ghost">03 · Custom</span>
+            <h3>Built around the job</h3>
+            <p class="build__price"><sup>from $</sup>1,400</p>
             <p class="build__note">Quoted per project</p>
-          </div>
-          <ul class="ticks ticks--sm">
-            <li>Booking or ordering systems</li>
-            <li>Online payments</li>
-            <li>Multi-location or multi-language</li>
-            <li>Copywriting and content help</li>
-            <li>Anything outside the template</li>
-          </ul>
-          <a class="btn btn--ghost btn--full" href="#contact">Get a quote</a>
-        </article>
-      </div>
+            <ul class="ticks ticks--sm">
+              <li>Booking or ordering systems</li>
+              <li>Online payments</li>
+              <li>Multi-location or multi-language</li>
+              <li>Copywriting and content help</li>
+              <li>Anything outside the template</li>
+            </ul>
+            <a class="btn btn--full" href="#contact" data-survey>Get a quote</a>
+          </article>
+        </div>
 
-      <aside class="bundle reveal" aria-labelledby="launch-kit-title">
-        <div class="bundle__lede">
-          <p class="bundle__k">Launch kit</p>
-          <h3 class="bundle__title" id="launch-kit-title">The whole shopfront, one price.</h3>
-          <p class="bundle__copy">
-            The Food &amp; Hospitality build and all three design pieces, made together.
-            One brief, one invoice, one launch.
-          </p>
-          <ul class="bundle__items">
-            <li>Food &amp; hospitality site</li>
-            <li>Logo</li>
-            <li>A5 flyers</li>
-            <li>Business cards</li>
-          </ul>
+        <aside class="bundle rise" aria-labelledby="launch-kit-title">
+          <div>
+            <p class="bundle__k">Launch kit</p>
+            <h3 id="launch-kit-title">The whole shopfront, one price.</h3>
+            <p class="bundle__copy">
+              The Food &amp; Hospitality build and all three design pieces, made together.
+              One brief, one invoice, one launch.
+            </p>
+            <ul class="bundle__items">
+              <li>Food &amp; hospitality site</li>
+              <li>Logo</li>
+              <li>A5 flyers</li>
+              <li>Business cards</li>
+            </ul>
+          </div>
+          <div class="bundle__buy">
+            <p class="bundle__price"><sup>$</sup>1,000</p>
+            <p class="bundle__note">All in · $1,090 separately</p>
+            <a class="btn btn--dark" href="#contact" data-survey>Ask about the kit</a>
+          </div>
+        </aside>
+
+        <div class="plans__head">
+          <h3 class="h3 rise">Care plans</h3>
+          <p class="rise" data-delay="1">Optional, cancel anytime. Lite is free for your first three months. Every other plan gives you one free month, then bills monthly. Pay a year up front and you get 12 months for the price of 10.</p>
         </div>
-        <div class="bundle__buy">
-          <p class="bundle__price"><span>$</span>1,000</p>
-          <p class="bundle__note">All in · $1,090 separately</p>
-          <a class="btn btn--solid" href="#contact">Ask about the kit</a>
+
+        <div class="plans__scroll rise" data-delay="1">
+          <table class="plans">
+            <caption class="label" style="text-align:left;padding-bottom:10px">Monthly care — what each one covers</caption>
+            <thead>
+              <tr>
+                <th scope="col">Plan</th>
+                <th scope="col">Price</th>
+                <th scope="col">What it covers</th>
+                <th scope="col">Notes</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row" class="plan__name">Lite<em>Keeps it online</em></th>
+                <td class="plan__price">$29<span>/mo</span></td>
+                <td>Hosting, backups, security updates</td>
+                <td><span class="plan__incl">First 3 months free · no edits included</span></td>
+              </tr>
+              <tr class="is-feature">
+                <th scope="row" class="plan__name">Care + Chat<em>Most builds pick this</em></th>
+                <td class="plan__price">$49<span>/mo</span></td>
+                <td>Everything in Lite, 60 minutes of edits a month, and Schola after its free six months</td>
+                <td>The edits are what you pay for</td>
+              </tr>
+              <tr>
+                <th scope="row" class="plan__name">Growth<em>Gets you found</em></th>
+                <td class="plan__price">$99<span>/mo</span></td>
+                <td>Everything in Care + Chat, two hours of edits, Google Business Profile managed, a monthly one-page report, replies within one business day</td>
+                <td><span class="plan__incl">Domain included</span></td>
+              </tr>
+            </tbody>
+          </table>
         </div>
+
+        <div class="terms">
+          <div class="terms__item rise">
+            <span class="terms__k">Domain</span>
+            <p>$40/yr, registered in your name. Included in Growth.</p>
+          </div>
+          <div class="terms__item rise" data-delay="1">
+            <span class="terms__k">Unused edits</span>
+            <p>Don't roll over month to month. Use them or leave them — no credit banked against next month.</p>
+          </div>
+          <div class="terms__item rise" data-delay="2">
+            <span class="terms__k">Over the cap</span>
+            <p>$90/hr, billed in 15-minute blocks, and only after you approve the extra.</p>
+          </div>
+          <div class="terms__item rise" data-delay="3">
+            <span class="terms__k">If you cancel</span>
+            <p>You keep the site and the domain. Hosting moves to your own account and the chatbot switches off.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── 04 DESIGN & PRINT ─────────────────────────────── -->
+  <section class="section" id="design">
+    <div class="wrap sec">
+      <aside class="sec__margin" aria-hidden="true">
+        <span class="sec__num">04</span>
+        <span class="sec__rule"></span>
+        <span class="sec__tag">Design &amp; print</span>
       </aside>
+      <div class="sec__body">
+        <div class="sec__head">
+          <p class="label rise">The things you hand to people</p>
+          <h2 class="h2 rise" data-delay="1">A site is only half<br />the shopfront.</h2>
+          <p class="lede rise" data-delay="2">
+            I also make the things you physically hand to people — logos, flyers and business
+            cards. Same eye as the site, so your card, your flyer and your homepage look like
+            one business instead of three.
+          </p>
+        </div>
 
-      <div class="plans__head">
-        <h3 class="h3 reveal">Care plans</h3>
-        <p class="body reveal" data-delay="1">
-          Optional, cancel anytime. The site keeps working and stays yours either way.
+        <div class="services">
+          <article class="service rise">
+            <div>
+              <h3>Logo design</h3>
+              <p class="service__meta">2 directions · 2 rounds · SVG, PNG, print PDF</p>
+            </div>
+            <p class="service__copy">Two directions to pick from, then changes until it's right. You get the vector files and every size you'll need — shopfront, site, invoices, socials.</p>
+            <p class="service__price">from $180<span>one thing, done twice</span></p>
+          </article>
+          <article class="service rise" data-delay="1">
+            <div>
+              <h3>Flyers</h3>
+              <p class="service__meta">A5, both sides · print-ready with bleed</p>
+            </div>
+            <p class="service__copy">A5, both sides — a lunch menu, a weekly special, an opening. Built to be read in five seconds on a noticeboard, a car window or a shop counter.</p>
+            <p class="service__price">from $140<span>one round of changes</span></p>
+          </article>
+          <article class="service rise" data-delay="2">
+            <div>
+              <h3>Business cards</h3>
+              <p class="service__meta">90 × 55mm · 3mm bleed · one or two sided</p>
+            </div>
+            <p class="service__copy">Standard 90 × 55mm, designed so your number is readable without squinting. Hand it over and people keep it instead of putting it in a drawer.</p>
+            <p class="service__price">from $90<span>kept, not filed</span></p>
+          </article>
+        </div>
+
+        <p class="note-strip rise">
+          <b>All three together: $320</b>
+          <span>One brief, one invoice. You pay the printer directly, at their price. I make the file but I don't manage printing, stock or menu QR codes.</span>
         </p>
-      </div>
-
-      <div class="plans">
-        <article class="plan reveal">
-          <h4>Lite</h4>
-          <p class="plan__price">$29<span>/mo</span></p>
-          <p class="plan__sub">Keeps it online</p>
-          <ul class="ticks ticks--sm">
-            <li>Hosting</li>
-            <li>Backups</li>
-            <li>Security updates</li>
-          </ul>
-          <p class="plan__meta plan__meta--incl">First 3 months free · no edits included</p>
-        </article>
-
-        <article class="plan reveal" data-delay="1">
-          <h4>Care</h4>
-          <p class="plan__price">$39<span>/mo</span></p>
-          <p class="plan__sub">Keeps it current</p>
-          <ul class="ticks ticks--sm">
-            <li>Everything in Lite</li>
-            <li>30 min of edits a month</li>
-          </ul>
-          <p class="plan__meta">Price, hours, photo changes</p>
-        </article>
-
-        <article class="plan plan--feature reveal" data-delay="2">
-          <span class="tag tag--sm">Best value</span>
-          <h4>Care + Chat</h4>
-          <p class="plan__price">$49<span>/mo</span></p>
-          <p class="plan__sub">An hour of edits, every month</p>
-          <ul class="ticks ticks--sm">
-            <li>Everything in Care</li>
-            <li>60 minutes of edits a month</li>
-            <li>Chatbot covered after its free six months</li>
-          </ul>
-          <p class="plan__meta">The edits are what you pay for</p>
-        </article>
-
-        <article class="plan reveal" data-delay="3">
-          <h4>Growth</h4>
-          <p class="plan__price">$99<span>/mo</span></p>
-          <p class="plan__sub">Gets you found</p>
-          <ul class="ticks ticks--sm">
-            <li>Everything in Care + Chat</li>
-            <li>Google Business Profile managed</li>
-            <li>Monthly one-page report</li>
-            <li>Replies within 1 business day</li>
-          </ul>
-          <p class="plan__meta plan__meta--incl">Domain included</p>
-        </article>
-
-        <article class="plan reveal" data-delay="4">
-          <h4>Full</h4>
-          <p class="plan__price">$179<span>/mo</span></p>
-          <p class="plan__sub">Hands off entirely</p>
-          <ul class="ticks ticks--sm">
-            <li>Everything in Growth</li>
-            <li>2 hours of edits a month</li>
-            <li>Menu and price updates handled</li>
-            <li>Quarterly review call</li>
-          </ul>
-          <p class="plan__meta plan__meta--incl">Domain included</p>
-        </article>
-      </div>
-
-      <div class="terms reveal">
-        <div class="terms__item">
-          <span class="terms__k">Domain</span>
-          <p>$6/mo or $40/yr — pay yearly and save $32. Registered in your name, always. Included in Growth and Full.</p>
-        </div>
-        <div class="terms__item">
-          <span class="terms__k">Unused edits</span>
-          <p>Don't roll over month to month. Use them or leave them — no credit banked against next month.</p>
-        </div>
-        <div class="terms__item">
-          <span class="terms__k">Over the cap</span>
-          <p>$90/hr, billed in 15-minute blocks, and only after you approve the extra.</p>
-        </div>
-        <div class="terms__item">
-          <span class="terms__k">If you cancel</span>
-          <p>You keep the site and the domain. Hosting moves to your own account and the chatbot switches off.</p>
-        </div>
       </div>
     </div>
   </section>
 
-  <!-- ── DESIGN & PRINT ──────────────────────────────────── -->
-  <section class="section section--design" id="design">
-    <div class="wrap">
-      <div class="section__head">
-        <p class="eyebrow reveal"><span class="dot"></span> Design &amp; print</p>
-        <h2 class="h2 reveal" data-delay="1">A site is only half<br />the shopfront.</h2>
-        <p class="lede lede--narrow reveal" data-delay="2">
-          I also make the things you physically hand to people — logos, flyers and business
-          cards. Same eye as the site, so your card, your flyer and your homepage look like
-          one business instead of three.
-        </p>
-      </div>
-
-      <div class="cards">
-        <article class="card card--svc reveal">
-          <span class="card__icon" aria-hidden="true">
-            <svg viewBox="0 0 24 24"><path d="M4.5 19.5 8 18.7 18.3 8.4a2.2 2.2 0 0 0-3.1-3.1L5 15.6z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><circle cx="16.6" cy="6.8" r="1.2" fill="currentColor"/></svg>
-          </span>
-          <h3>Logo design</h3>
-          <p>Two directions to pick from, then changes until it's right. You get the vector files
-          and every size you'll need — shopfront, site, invoices, socials.</p>
-          <p class="svc__price">from $180</p>
-          <p class="svc__meta">2 directions · 2 rounds of changes · SVG, PNG, print-ready PDF</p>
-        </article>
-
-        <article class="card card--svc reveal" data-delay="1">
-          <span class="card__icon" aria-hidden="true">
-            <svg viewBox="0 0 24 24"><rect x="5" y="3" width="14" height="18" rx="2.5" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M8.5 8.5h7M8.5 12.5h7M8.5 16.5h4" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
-          </span>
-          <h3>Flyers</h3>
-          <p>A5, both sides — a lunch menu, a weekly special, an opening. Built to be read in
-          five seconds on a noticeboard, a car window or a shop counter.</p>
-          <p class="svc__price">from $140</p>
-          <p class="svc__meta">A5, both sides · print-ready with bleed · one round of changes</p>
-        </article>
-
-        <article class="card card--svc reveal" data-delay="2">
-          <span class="card__icon" aria-hidden="true">
-            <svg viewBox="0 0 24 24"><rect x="2.5" y="6" width="19" height="12" rx="2.5" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M6.5 10.5h6M6.5 13.8h4" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/><circle cx="17.2" cy="12.2" r="1.8" fill="none" stroke="currentColor" stroke-width="1.7"/></svg>
-          </span>
-          <h3>Business cards</h3>
-          <p>Standard 90 × 55mm, designed so your number is readable without squinting. Hand it
-          over and people keep it instead of putting it in a drawer.</p>
-          <p class="svc__price">from $90</p>
-          <p class="svc__meta">90 × 55mm · 3mm bleed · one or two sided</p>
-        </article>
-      </div>
-
-      <p class="design__note reveal">
-        <b>All three together: $320</b> instead of $410. Printing is paid straight to the
-        printer at cost — I don't add a markup to your paper.
-      </p>
-    </div>
-  </section>
-
-  <!-- ── ABOUT ────────────────────────────────────────────── -->
-  <section class="section section--about" id="about">
-    <div class="wrap about__grid">
-      <div class="about__sticky">
-        <p class="eyebrow reveal"><span class="dot"></span> Why the price is what it is</p>
-        <h2 class="display display--sm reveal" data-delay="1">I'm still in<br /><em>high school.</em></h2>
-      </div>
-      <div class="about__body">
-        <p class="body body--lg reveal">
-          I started this instead of asking my parents for pocket money. They work long hours,
-          and I'd rather earn my own way now than wait until I've finished school to be
-          useful. So it's a real business — small, one project at a time, but mine.
-        </p>
-        <p class="body reveal" data-delay="1">
-          That's also why these prices are lower than an agency's. There's no office, no
-          staff, no account manager taking a slice. You talk to the person who builds the
-          thing, one project at a time, and I answer my own phone.
-        </p>
-        <p class="body reveal" data-delay="2">
-          And because I'm early in this, I'll be straight with you about what I can and can't
-          do. If your project needs something I haven't built before, I'll say so before you
-          pay anything — not after.
-        </p>
-
-        <div class="about__grid2">
-          <div class="mini reveal" data-delay="1">
-            <b>One</b>
-            <span>project at a time, so yours isn't sitting in a queue</span>
+  <!-- ── 05 ABOUT ──────────────────────────────────────── -->
+  <section class="section" id="about">
+    <div class="wrap sec">
+      <aside class="sec__margin" aria-hidden="true">
+        <span class="sec__num">05</span>
+        <span class="sec__rule"></span>
+        <span class="sec__tag">Why the price</span>
+      </aside>
+      <div class="sec__body">
+        <div class="about">
+          <div class="about__hold">
+            <p class="label rise">Who builds it</p>
+            <h2 class="display display--sm rise" data-delay="1">I'm still in<br /><em>high school.</em></h2>
           </div>
-          <div class="mini reveal" data-delay="2">
-            <b>Direct</b>
-            <span>you message me, not a support inbox</span>
-          </div>
-          <div class="mini reveal" data-delay="3">
-            <b>Honest</b>
-            <span>fixed quote before work starts, not a surprise invoice</span>
-          </div>
-          <div class="mini reveal" data-delay="4">
-            <b>Local</b>
-            <span>Melton South, and I know the area</span>
+          <div class="about__body">
+            <p class="body body--lg rise">
+              I started this instead of asking my parents for pocket money. They work long hours,
+              and I'd rather earn my own way now than wait until I've finished school to be
+              useful. So it's a real business — small, one project at a time, but mine.
+            </p>
+            <p class="body rise" data-delay="1">
+              That's also why these prices are lower than an agency's. There's no office, no
+              staff, no account manager taking a slice. You talk to the person who builds the
+              thing, one project at a time, and I answer my own phone.
+            </p>
+            <p class="body rise" data-delay="2">
+              I'm early in this, so I'm clear about what I can and can't do. If your job needs
+              something I haven't built before, you hear it before you pay.
+            </p>
+
+            <div class="principles stagger">
+              <div class="principle">
+                <b>One</b>
+                <span>project at a time, so yours isn't sitting in a queue</span>
+              </div>
+              <div class="principle">
+                <b>Direct</b>
+                <span>you message me, not a support inbox</span>
+              </div>
+              <div class="principle">
+                <b>Honest</b>
+                <span>fixed quote before work starts, not a surprise invoice</span>
+              </div>
+              <div class="principle">
+                <b>Local</b>
+                <span>Melton South, and I know the area</span>
+              </div>
+            </div>
           </div>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- ── FAQ ──────────────────────────────────────────────── -->
+  <!-- ── 06 FAQ ────────────────────────────────────────── -->
   <section class="section" id="faq">
-    <div class="wrap faq__wrap">
-      <div class="section__head section__head--left">
-        <p class="eyebrow reveal"><span class="dot"></span> Questions</p>
-        <h2 class="h2 reveal" data-delay="1">The ones<br />everyone asks.</h2>
-      </div>
+    <div class="wrap sec">
+      <aside class="sec__margin" aria-hidden="true">
+        <span class="sec__num">06</span>
+        <span class="sec__rule"></span>
+        <span class="sec__tag">Questions</span>
+      </aside>
+      <div class="sec__body">
+        <div class="sec__head">
+          <p class="label rise">The ones everyone asks</p>
+          <h2 class="h2 rise" data-delay="1">Answers, before<br />you ask for them.</h2>
+        </div>
 
-      <div class="faq reveal" data-delay="2">
-        <details class="faq__item">
-          <summary>Why is it cheaper than an agency?<span class="faq__icon" aria-hidden="true"></span></summary>
-          <div class="faq__body"><p>Because there's no agency. No office rent, no staff, no salesperson taking commission. You're paying for the work and the hosting, not the overheads around it.</p></div>
-        </details>
-        <details class="faq__item">
-          <summary>What do you need from me to start?<span class="faq__icon" aria-hidden="true"></span></summary>
-          <div class="faq__body"><p>Your logo if you have one, photos if you have them, and your menu, services or price list. If you don't have photos, I'll tell you what to take on a phone — you don't need a photographer for a good local site.</p></div>
-        </details>
-        <details class="faq__item">
-          <summary>How does payment work?<span class="faq__icon" aria-hidden="true"></span></summary>
-          <div class="faq__body"><p>Half the build fee to start, half when it goes live. Lite is free for the first three months; the other care plans are billed from the second month, with the first month free. Annual prepay on a care plan gives you 12 months for the price of 10.</p></div>
-        </details>
-        <details class="faq__item">
-          <summary>Is the chatbot really free?<span class="faq__icon" aria-hidden="true"></span></summary>
-          <div class="faq__body"><p>For the first six months from go-live, yes — on any build, including the free launch sites. The clock starts the day your site goes live, not the day you pay the deposit. After that it costs money to run, so it needs a care plan that covers it: Care + Chat at $49/mo, or Growth or Full, which both include it. If you don't take one, the chatbot switches off and your site carries on exactly as it is.</p></div>
-        </details>
-        <details class="faq__item">
-          <summary>How does the Launch kit discount work?<span class="faq__icon" aria-hidden="true"></span></summary>
-          <div class="faq__body"><p>A fixed price, not a percentage. The Food &amp; Hospitality build is $770 and the three design pieces are $320 — that's $1,090 bought apart, $1,000 as a kit. You save $90, and only because the design is the same work either way: what you really save is a second brief, a second invoice and a second launch. If you only want the site, $770 still gets you the site.</p></div>
-        </details>
-        <details class="faq__item">
-          <summary>Who owns the site and the domain?<span class="faq__icon" aria-hidden="true"></span></summary>
-          <div class="faq__body"><p>You do. The domain is registered in your name from day one, and the site code is yours. If you cancel a care plan, the site stays up on your own hosting and nothing gets held hostage.</p></div>
-        </details>
-        <details class="faq__item">
-          <summary>What happens if I cancel the care plan?<span class="faq__icon" aria-hidden="true"></span></summary>
-          <div class="faq__body"><p>The site keeps working. Hosting moves to a free or cheap account you control, and the chatbot switches off since it costs money to run. Nothing is deleted, and you can come back on a plan any time.</p></div>
-        </details>
-        <details class="faq__item">
-          <summary>Can you guarantee I'll rank on Google?<span class="faq__icon" aria-hidden="true"></span></summary>
-          <div class="faq__body"><p>No, and anyone who does is lying to you. What I do is set your Google Business Profile up correctly, make the site fast and properly structured, and give you the local signals that actually matter. Ranking is a slow game, not a switch.</p></div>
-        </details>
-        <details class="faq__item">
-          <summary>What if I need something you haven't built before?<span class="faq__icon" aria-hidden="true"></span></summary>
-          <div class="faq__body"><p>I'll tell you honestly, then either quote it properly as custom work or point you to someone better suited. I'd rather lose a job than take one I can't finish well.</p></div>
-        </details>
+        <div class="faq rise" data-delay="1">
+          <details class="faq__item">
+            <summary><span class="faq__q">Why is it cheaper than an agency?</span><span class="faq__icon" aria-hidden="true"></span></summary>
+            <div class="faq__body"><p>Because there's no agency. No office rent, no staff, no salesperson taking commission. You're paying for the work and the hosting, not the overheads around it.</p></div>
+          </details>
+          <details class="faq__item">
+            <summary><span class="faq__q">What do you need from me to start?</span><span class="faq__icon" aria-hidden="true"></span></summary>
+            <div class="faq__body"><p>Your logo if you have one, photos if you have them, and your menu, services or price list. If you don't have photos, I'll tell you what to take on a phone — you don't need a photographer for a good local site.</p></div>
+          </details>
+          <details class="faq__item">
+            <summary><span class="faq__q">How does payment work?</span><span class="faq__icon" aria-hidden="true"></span></summary>
+            <div class="faq__body"><p>Half the build fee to start, half when it goes live. Lite is free for the first three months. Every other plan gives you one free month, then bills monthly. Pay a year up front and you get 12 months for the price of 10.</p></div>
+          </details>
+          <details class="faq__item">
+            <summary><span class="faq__q">Is the chatbot really free?</span><span class="faq__icon" aria-hidden="true"></span></summary>
+            <div class="faq__body"><p>For the first six months from go-live, yes — on any build, including the free launch sites. The clock starts the day your site goes live, not the day you pay the deposit. After that it costs money to run, so it needs a care plan that covers it: Care + Chat at $49/mo, or Growth, which includes it. If you don't take one, the chatbot switches off and your site carries on exactly as it is.</p></div>
+          </details>
+          <details class="faq__item">
+            <summary><span class="faq__q">How does the Launch kit discount work?</span><span class="faq__icon" aria-hidden="true"></span></summary>
+            <div class="faq__body"><p>A fixed price, not a percentage. The Food &amp; Hospitality build is $770 and the three design pieces are $320 — that's $1,090 bought apart, $1,000 as a kit. You save $90, and only because the design is the same work either way: what you really save is a second brief, a second invoice and a second launch. If you only want the site, $770 still gets you the site.</p></div>
+          </details>
+          <details class="faq__item">
+            <summary><span class="faq__q">Who owns the site and the domain?</span><span class="faq__icon" aria-hidden="true"></span></summary>
+            <div class="faq__body"><p>You do. The domain is registered in your name from day one, and the site code is yours. If you cancel a care plan, the site stays up on your own hosting and nothing gets held hostage.</p></div>
+          </details>
+          <details class="faq__item">
+            <summary><span class="faq__q">What happens if I cancel the care plan?</span><span class="faq__icon" aria-hidden="true"></span></summary>
+            <div class="faq__body"><p>The site keeps working. Hosting moves to a free or cheap account you control, and the chatbot switches off since it costs money to run. Nothing is deleted, and you can come back on a plan any time.</p></div>
+          </details>
+          <details class="faq__item">
+            <summary><span class="faq__q">Can you guarantee I'll rank on Google?</span><span class="faq__icon" aria-hidden="true"></span></summary>
+            <div class="faq__body"><p>No, and anyone who does is lying to you. What I do is set your Google Business Profile up correctly, make the site fast and properly structured, and give you the local signals that actually matter. Ranking is a slow game, not a switch.</p></div>
+          </details>
+          <details class="faq__item">
+            <summary><span class="faq__q">What if I need something you haven't built before?</span><span class="faq__icon" aria-hidden="true"></span></summary>
+            <div class="faq__body"><p>I'll tell you honestly, then either quote it properly as custom work or point you to someone better suited.</p></div>
+          </details>
+          <details class="faq__item">
+            <summary><span class="faq__q">When does the clock start?</span><span class="faq__icon" aria-hidden="true"></span></summary>
+            <div class="faq__body"><p>When I have your words and photos. The build time is work time, not waiting time. If I'm waiting on something from you for seven days, the project pauses and keeps its place in the queue.</p></div>
+          </details>
+          <details class="faq__item">
+            <summary><span class="faq__q">Do WhatsApp preorders work like a till?</span><span class="faq__icon" aria-hidden="true"></span></summary>
+            <div class="faq__body"><p>No. A preorder sends you a message with the dishes and the total. There is no live stock count, no card payment and no automatic confirmation, so you still confirm the pickup time yourself.</p></div>
+          </details>
+          <details class="faq__item">
+            <summary><span class="faq__q">Can Schola get an allergen wrong?</span><span class="faq__icon" aria-hidden="true"></span></summary>
+            <div class="faq__body"><p>It can, so it does not guess. Schola answers from your menu and your notes. For allergens, halal status or anything medical it links the menu and hands the question to your WhatsApp.</p></div>
+          </details>
+          <details class="faq__item">
+            <summary><span class="faq__q">What happens during exams or a break?</span><span class="faq__icon" aria-hidden="true"></span></summary>
+            <div class="faq__body"><p>I post planned breaks on the site and tell care-plan clients first. Replies are 4–8pm on school days, and WhatsApp gets answered sooner when I can.</p></div>
+          </details>
+          <details class="faq__item">
+            <summary><span class="faq__q">What does leaving look like?</span><span class="faq__icon" aria-hidden="true"></span></summary>
+            <div class="faq__body"><p>A short handover, in writing: the domain moves to your registrar, you get the site files and hosting access, and the chat and WhatsApp links are swapped off. It takes about ten minutes.</p></div>
+          </details>
+        </div>
       </div>
     </div>
   </section>
 
-  <!-- ── CONTACT ──────────────────────────────────────────── -->
-  <section class="section section--contact" id="contact">
-    <div class="wrap contact">
-      <div class="contact__glow" aria-hidden="true"></div>
-      <p class="eyebrow reveal"><span class="dot"></span> Let's build it</p>
-      <h2 class="display reveal" data-delay="1">Tell me what<br />your business <em>does.</em></h2>
-      <p class="lede lede--narrow reveal" data-delay="2">
-        One message is enough. No forms, no discovery calls, no sales script. I'll reply
+  <!-- ── CONTACT ───────────────────────────────────────── -->
+  <section class="contact-sec" id="contact">
+    <div class="wrap">
+      <p class="kicker rise">Let's build it</p>
+      <h2 class="display rise" data-delay="1" style="margin-top:16px">
+        Tell me what your<br />business <em>does.</em>
+      </h2>
+      <p class="lede rise" data-delay="2">
+        One message is enough. No long forms, no discovery calls, no sales script. I'll reply
         with an honest answer, a fixed price, and how long it'll take.
       </p>
-      <div class="contact__actions reveal" data-delay="3">
-        <a class="btn btn--solid btn--lg" href="mailto:bhattiabdullah1959@gmail.com?subject=Website%20enquiry">
-          <svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M4 7l8 6 8-6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>
-          bhattiabdullah1959@gmail.com
+
+      <div class="contact-links">
+        <a class="contact-link rise" href="mailto:bhattiabdullah1959@gmail.com?subject=Website%20enquiry">
+          <span class="contact-link__k">Email</span>
+          <span class="contact-link__v">bhattiabdullah1959@gmail.com</span>
+          <svg viewBox="0 0 24 24" width="19" height="19" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
         </a>
-        <a class="btn btn--ghost btn--lg" href="https://wa.me/61493326059" target="_blank" rel="noopener">
-          <svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true"><path d="M21 11.5a8.5 8.5 0 0 1-12.3 7.6L3 21l1.9-5.7A8.5 8.5 0 1 1 21 11.5Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>
-          Message on WhatsApp
+        <a class="contact-link rise" data-delay="1" href="https://wa.me/61493326059" target="_blank" rel="noopener">
+          <span class="contact-link__k">WhatsApp</span>
+          <span class="contact-link__v">Message on WhatsApp</span>
+          <svg viewBox="0 0 24 24" width="19" height="19" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
         </a>
-        <a class="btn btn--ghost btn--lg" href="tel:+61493326059">
-          <svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true"><path d="M15.5 21a13.5 13.5 0 0 1-12.5-12.5A2.2 2.2 0 0 1 5.2 6.3h2.2a1.6 1.6 0 0 1 1.6 1.4c.1.8.3 1.6.6 2.4a1.6 1.6 0 0 1-.4 1.7l-1.1 1.1a10 10 0 0 0 3.5 3.5l1.1-1.1a1.6 1.6 0 0 1 1.7-.4c.8.3 1.6.5 2.4.6a1.6 1.6 0 0 1 1.4 1.6v2.2A2.2 2.2 0 0 1 15.5 21Z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></svg>
-          Call 0493 326 059
+        <a class="contact-link rise" data-delay="2" href="tel:+61493326059">
+          <span class="contact-link__k">Phone</span>
+          <span class="contact-link__v">0493 326 059</span>
+          <svg viewBox="0 0 24 24" width="19" height="19" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
         </a>
       </div>
-      <p class="contact__meta reveal" data-delay="4">
-        Melton South · usually replies same day, after school
-      </p>
+
+      <p class="contact-meta">Melton South · replies 4–8pm on school days, and WhatsApp in between<span>© <span id="year">2026</span> After School Sites</span></p>
     </div>
   </section>
 
 </main>
 
-<footer class="footer">
-  <div class="wrap footer__inner">
-    <a class="brand brand--sm" href="#top">
-      <span class="brand__mark" aria-hidden="true">
-        <svg viewBox="0 0 32 32" width="22" height="22"><path d="M8 23 16 8l8 15" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
-      </span>
-      <span class="brand__text">after school<em>sites</em></span>
-    </a>
-    <p class="footer__copy">© <span id="year">2026</span> After School Sites · Melton South, Victoria</p>
-    <nav class="footer__links" aria-label="Footer">
-      <a href="#work">Work</a>
-      <a href="showcase.html">Examples</a>
-      <a href="#design">Design</a>
-      <a href="#pricing">Pricing</a>
-      <a href="#about">About</a>
-      <a href="#contact">Contact</a>
-      <a href="tel:+61493326059">0493&nbsp;326&nbsp;059</a>
-    </nav>
+<footer class="foot">
+  <div class="wrap">
+    <div class="foot__top">
+      <div>
+        <a class="wordmark" href="#top"><b>after&nbsp;school</b><em>sites</em></a>
+        <p class="foot__note">Websites, logos and print for local businesses in Melbourne's west. One project at a time, built by one person.</p>
+      </div>
+      <div class="foot__cols">
+        <div class="foot__col">
+          <h4>The site</h4>
+          <a href="#work">Work</a>
+          <a href="showcase.html">Examples</a>
+          <a href="#design">Design &amp; print</a>
+          <a href="#pricing">Pricing</a>
+        </div>
+        <div class="foot__col">
+          <h4>More</h4>
+          <a href="#about">About</a>
+          <a href="#faq">FAQ</a>
+          <a href="#contact">Contact</a>
+        </div>
+        <div class="foot__col">
+          <h4>Direct</h4>
+          <a href="mailto:bhattiabdullah1959@gmail.com">bhattiabdullah1959@gmail.com</a>
+          <a href="tel:+61493326059">0493 326 059</a>
+          <span>Melton South, Victoria</span>
+        </div>
+      </div>
+    </div>
+    <div class="foot__base">
+      <span>© <span id="year2">2026</span> After School Sites · Melton South, Victoria</span>
+      <span>Built by hand, one page at a time.</span>
+    </div>
   </div>
 </footer>
 
-  <div class="survey" id="survey" hidden>
-    <div class="survey__scrim" data-survey-close></div>
-    <div class="survey__card" role="dialog" aria-modal="true" aria-labelledby="surveyTitle" tabindex="-1">
-      <button class="survey__close" type="button" aria-label="Close" data-survey-close>&times;</button>
-      <p class="survey__k">One question</p>
-      <h2 class="survey__title" id="surveyTitle">How did you hear about us?</h2>
-      <p class="survey__sub">It's how I know which flyers, posts and pages are worth doing again.</p>
-      <div class="survey__opts" role="radiogroup" aria-labelledby="surveyTitle">
-        <label class="survey__opt"><input type="radio" name="heard" value="Flyer" /><span>Flyer</span></label>
-        <label class="survey__opt"><input type="radio" name="heard" value="Word of mouth" /><span>Word of mouth</span></label>
-        <label class="survey__opt"><input type="radio" name="heard" value="Google" /><span>Google</span></label>
-        <label class="survey__opt"><input type="radio" name="heard" value="Social media" /><span>Social media</span></label>
-        <label class="survey__opt"><input type="radio" name="heard" value="Other" /><span>Other</span></label>
-      </div>
-      <p class="survey__thanks" id="surveyThanks" role="status" aria-live="polite"></p>
+<!-- ── survey: one question, asked late ────────────────── -->
+<div class="survey" id="survey" hidden>
+  <div class="survey__scrim" data-survey-close></div>
+  <div class="survey__card" role="region" aria-labelledby="surveyTitle" tabindex="-1">
+    <button class="survey__close" type="button" aria-label="Close" data-survey-close>&times;</button>
+    <p class="survey__k">One question</p>
+    <h2 class="survey__title" id="surveyTitle">How did you hear about us?</h2>
+    <p class="survey__sub">One tap, and you can close it. It's how I know which flyers, posts and pages are worth doing again.</p>
+    <div class="survey__opts" role="radiogroup" aria-labelledby="surveyTitle">
+      <label class="survey__opt"><input type="radio" name="heard" value="Flyer" /><span>Flyer</span></label>
+      <label class="survey__opt"><input type="radio" name="heard" value="Word of mouth" /><span>Word of mouth</span></label>
+      <label class="survey__opt"><input type="radio" name="heard" value="Google" /><span>Google</span></label>
+      <label class="survey__opt"><input type="radio" name="heard" value="Social media" /><span>Social media</span></label>
+      <label class="survey__opt"><input type="radio" name="heard" value="Other" /><span>Other</span></label>
     </div>
+    <p class="survey__thanks" id="surveyThanks" role="status" aria-live="polite"></p>
   </div>
+</div>
 
 <script src="assets/app.js" defer></script>
 <script src="assets/chat.js" defer></script>

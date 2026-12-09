@@ -1,187 +1,200 @@
-/* After School Sites — interactions */
+/* ──────────────────────────────────────────────────────────────
+   After School Sites — interactions
+
+   Scroll reveals, the page curtain, the sticky header, the FAQ
+   accordion and the one-question survey. Everything degrades to
+   a readable page with JavaScript off.
+   ────────────────────────────────────────────────────────────── */
 
 (function () {
   'use strict';
 
+  var root = document.documentElement;
   var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var hasIO = 'IntersectionObserver' in window;
 
-  /* ── reveal on scroll ─────────────────────────────────── */
-  var revealEls = document.querySelectorAll('.reveal');
+  /* ── page curtain ─────────────────────────────────────── */
 
-  revealEls.forEach(function (el) {
+  var veil = document.getElementById('veil');
+
+  function clearIntro() {
+    if (!veil) return;
+    veil.classList.remove('is-intro', 'is-down');
+  }
+
+  clearIntro();
+  window.addEventListener('pageshow', function (e) {
+    if (e.persisted) clearIntro();
+  });
+
+  if (veil && !reduceMotion) {
+    var internal = function (a) {
+      if (!a || !a.getAttribute) return false;
+      var href = a.getAttribute('href');
+      if (!href || href.charAt(0) === '#') return false;
+      if (a.target && a.target !== '_self') return false;
+      if (a.hasAttribute('download')) return false;
+      if (/^(mailto:|tel:|https?:\/\/|javascript:)/i.test(href)) return false;
+      return /\.html?($|#|\?)/i.test(href);
+    };
+
+    document.addEventListener('click', function (e) {
+      var a = e.target.closest ? e.target.closest('a') : null;
+      if (!a || !internal(a)) return;
+      if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+
+      e.preventDefault();
+      var href = a.getAttribute('href');
+      veil.classList.add('is-down');
+      window.setTimeout(function () { window.location.href = href; }, 380);
+    });
+  }
+
+  /* ── scroll reveals ───────────────────────────────────── */
+
+  var reveals = Array.prototype.slice.call(
+    document.querySelectorAll('.rise, .wipe, .draw, .stagger')
+  );
+
+  reveals.forEach(function (el) {
     var d = el.getAttribute('data-delay');
     if (d) el.style.setProperty('--d', d);
   });
 
-  if (reduceMotion || !('IntersectionObserver' in window)) {
-    revealEls.forEach(function (el) { el.classList.add('is-in'); });
+  if (!hasIO || reduceMotion) {
+    reveals.forEach(function (el) { el.classList.add('is-in'); });
   } else {
     var io = new IntersectionObserver(function (entries) {
       entries.forEach(function (entry) {
-        if (entry.isIntersecting) {
-          entry.target.classList.add('is-in');
-          io.unobserve(entry.target);
-        }
+        if (!entry.isIntersecting) return;
+        entry.target.classList.add('is-in');
+        io.unobserve(entry.target);
       });
-    }, { rootMargin: '0px 0px -8% 0px', threshold: 0.12 });
+    }, { rootMargin: '0px 0px -10% 0px', threshold: 0.08 });
 
-    revealEls.forEach(function (el) { io.observe(el); });
+    reveals.forEach(function (el) { io.observe(el); });
   }
 
-  /* ── sticky nav state ─────────────────────────────────── */
-  var nav = document.getElementById('nav');
-  var onScroll = function () {
-    if (window.scrollY > 24) nav.classList.add('is-stuck');
-    else nav.classList.remove('is-stuck');
-  };
-  onScroll();
-  window.addEventListener('scroll', onScroll, { passive: true });
+  /* ── header state ─────────────────────────────────────── */
+
+  var head = document.getElementById('head');
+
+  if (head) {
+    var onScroll = function () {
+      head.classList.toggle('is-stuck', window.scrollY > 12);
+    };
+    onScroll();
+    window.addEventListener('scroll', onScroll, { passive: true });
+  }
 
   /* ── mobile menu ──────────────────────────────────────── */
+
   var toggle = document.getElementById('navToggle');
-  var links = document.querySelector('.nav__links');
+  var links = document.getElementById('navLinks');
 
   if (toggle && links) {
-    toggle.addEventListener('click', function () {
-      var open = links.classList.toggle('is-open');
+    var setMenu = function (open) {
+      links.classList.toggle('is-open', open);
       toggle.setAttribute('aria-expanded', String(open));
+    };
+
+    toggle.addEventListener('click', function () {
+      setMenu(!links.classList.contains('is-open'));
     });
 
     links.addEventListener('click', function (e) {
-      if (e.target.tagName === 'A') {
-        links.classList.remove('is-open');
-        toggle.setAttribute('aria-expanded', 'false');
-      }
+      if (e.target.closest && e.target.closest('a')) setMenu(false);
+    });
+
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape') setMenu(false);
     });
   }
 
-  /* ── cursor spotlight ─────────────────────────────────── */
-  var spot = document.querySelector('.spotlight');
-  var hasFinePointer = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+  /* ── gentle parallax on the framed mock ───────────────── */
 
-  if (spot && hasFinePointer && !reduceMotion) {
-    var sx = window.innerWidth / 2;
-    var sy = window.innerHeight / 2;
-    var cx = sx;
-    var cy = sy;
-    var raf = null;
+  var art = document.querySelector('.hero__art');
+  var frame = art ? art.querySelector('.frame') : null;
 
-    document.body.classList.add('has-pointer');
-
-    var render = function () {
-      cx += (sx - cx) * 0.09;
-      cy += (sy - cy) * 0.09;
-      spot.style.transform = 'translate3d(' + cx + 'px,' + cy + 'px,0)';
-      if (Math.abs(sx - cx) > 0.4 || Math.abs(sy - cy) > 0.4) {
-        raf = requestAnimationFrame(render);
-      } else {
-        raf = null;
-      }
-    };
-
-    window.addEventListener('pointermove', function (e) {
-      sx = e.clientX;
-      sy = e.clientY;
-      if (!raf) raf = requestAnimationFrame(render);
+  if (frame && !reduceMotion && window.matchMedia('(min-width: 1081px)').matches) {
+    var tick = false;
+    window.addEventListener('scroll', function () {
+      if (tick) return;
+      tick = true;
+      window.requestAnimationFrame(function () {
+        var rect = art.getBoundingClientRect();
+        var offset = Math.max(-26, Math.min(26, rect.top * -0.05));
+        frame.style.transform = 'rotate(-1.1deg) translateY(' + offset + 'px)';
+        tick = false;
+      });
     }, { passive: true });
   }
 
-  /* ── card light follow ────────────────────────────────── */
-  document.querySelectorAll('.card').forEach(function (card) {
-    card.addEventListener('pointermove', function (e) {
-      var r = card.getBoundingClientRect();
-      card.style.setProperty('--mx', (e.clientX - r.left) + 'px');
-      card.style.setProperty('--my', (e.clientY - r.top) + 'px');
-    });
-  });
+  /* ── work previews ────────────────────────────────────────
+     Each preview is the real page, rendered at 1280px and
+     scaled down to the tile, so it reads like a screenshot and
+     the whole tile stays one link.
+     ──────────────────────────────────────────────────────── */
 
-  /* ── hero mockup parallax ─────────────────────────────── */
-  var mock = document.getElementById('mock');
-  if (mock && hasFinePointer && !reduceMotion) {
-    var visual = mock.closest('.hero__visual');
-    visual.addEventListener('pointermove', function (e) {
-      var r = visual.getBoundingClientRect();
-      var px = (e.clientX - r.left) / r.width - 0.5;
-      var py = (e.clientY - r.top) / r.height - 0.5;
-      mock.style.transform =
-        'rotateY(' + (-9 + px * 7) + 'deg) rotateX(' + (4 - py * 6) + 'deg) translateZ(0)';
-    });
-    visual.addEventListener('pointerleave', function () {
-      mock.style.transform = '';
-    });
-  }
+  var screens = Array.prototype.slice.call(document.querySelectorAll('.tile__screen'));
 
-  /* ── number counters ──────────────────────────────────── */
-  var counters = document.querySelectorAll('[data-count]');
-
-  if (counters.length) {
-    var animate = function (el) {
-      var target = parseInt(el.getAttribute('data-count'), 10);
-      var suffix = el.getAttribute('data-suffix') || '';
-      var dur = 1100;
-      var start = null;
-
-      if (reduceMotion) {
-        el.textContent = target + suffix;
-        return;
-      }
-
-      var tick = function (ts) {
-        if (start === null) start = ts;
-        var p = Math.min((ts - start) / dur, 1);
-        var eased = 1 - Math.pow(1 - p, 3);
-        el.textContent = Math.round(target * eased) + suffix;
-        if (p < 1) requestAnimationFrame(tick);
-      };
-
-      requestAnimationFrame(tick);
+  if (screens.length) {
+    var sizeTiles = function () {
+      screens.forEach(function (screen) {
+        var frame = screen.querySelector('iframe');
+        if (!frame || !screen.clientWidth) return;
+        var scale = Math.min(1, screen.clientWidth / 1280);
+        frame.style.transform = 'scale(' + scale + ')';
+        frame.style.height = Math.round(screen.clientHeight / scale) + 'px';
+      });
     };
 
-    if ('IntersectionObserver' in window) {
-      var cio = new IntersectionObserver(function (entries) {
-        entries.forEach(function (entry) {
-          if (entry.isIntersecting) {
-            animate(entry.target);
-            cio.unobserve(entry.target);
-          }
-        });
-      }, { threshold: 0.6 });
-
-      counters.forEach(function (el) { cio.observe(el); });
+    sizeTiles();
+    if ('ResizeObserver' in window) {
+      var tileObserver = new ResizeObserver(sizeTiles);
+      screens.forEach(function (s) { tileObserver.observe(s); });
     } else {
-      counters.forEach(animate);
+      window.addEventListener('resize', sizeTiles);
     }
   }
 
-  /* ── single-open accordion ────────────────────────────── */
-  var items = document.querySelectorAll('.faq__item');
-  items.forEach(function (item) {
+  /* ── one FAQ open at a time ───────────────────────────── */
+
+  var faqs = Array.prototype.slice.call(document.querySelectorAll('.faq__item'));
+  faqs.forEach(function (item) {
     item.addEventListener('toggle', function () {
       if (!item.open) return;
-      items.forEach(function (other) {
-        if (other !== item) other.open = false;
-      });
+      faqs.forEach(function (other) { if (other !== item) other.open = false; });
     });
   });
 
   /* ── year ─────────────────────────────────────────────── */
-  var year = document.getElementById('year');
-  if (year) year.textContent = String(new Date().getFullYear());
 
-  /* ── "how did you hear about us?" ─────────────────────── */
+  var y = String(new Date().getFullYear());
+  ['year', 'year2'].forEach(function (id) {
+    var el = document.getElementById(id);
+    if (el) el.textContent = y;
+  });
+
+  /* ── "how did you hear about us?" ─────────────────────────
+     Asked only after someone has actually decided to get in
+     touch: the survey waits until the click has settled and the
+     page has scrolled. Never a second time per visitor.
+     ──────────────────────────────────────────────────────── */
+
   var survey = document.getElementById('survey');
   var triggers = document.querySelectorAll('[data-survey]');
 
   if (survey && triggers.length) {
-    var SEEN_KEY = 'ass.heard';
+    var ANSWERED_KEY = 'ass.heard';
     var SKIP_KEY = 'ass.heard.skipped';
-    var DELAY = 3000;
+    var DELAY = 7000;
 
     var thanks = survey.querySelector('#surveyThanks');
     var options = Array.prototype.slice.call(survey.querySelectorAll('input[name="heard"]'));
     var timer = null;
     var lastFocus = null;
-    var answered = read(SEEN_KEY);
+    var answered = read(ANSWERED_KEY);
 
     function read(key) {
       try { return localStorage.getItem(key) || ''; } catch (e) { return ''; }
@@ -216,14 +229,12 @@
       if (!survey.hidden) return;
       lastFocus = document.activeElement;
       survey.hidden = false;
-      document.body.classList.add('has-survey');
       (survey.querySelector('input:checked') || options[0]).focus();
     }
 
     function closeSurvey() {
       if (survey.hidden) return;
       survey.hidden = true;
-      document.body.classList.remove('has-survey');
       if (!answered) {
         try { sessionStorage.setItem(SKIP_KEY, '1'); } catch (e) { /* ignore */ }
       }
@@ -231,17 +242,30 @@
     }
 
     triggers.forEach(function (btn) {
-      btn.addEventListener('click', function () {
-        if (answered || skipped()) return;
+      btn.addEventListener('click', function (e) {
+        if (answered || skipped() || reduceMotion) return;
+
+        /* let the anchor do its scrolling first, then wait */
+        if (btn.getAttribute('href') === '#contact') {
+          e.preventDefault();
+          var target = document.getElementById('contact');
+          if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+          if (history.replaceState) history.replaceState(null, '', '#contact');
+        }
+
         clearTimeout(timer);
-        timer = setTimeout(openSurvey, DELAY);
+        timer = window.setTimeout(openSurvey, DELAY);
       });
+    });
+
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape' && !survey.hidden) closeSurvey();
     });
 
     options.forEach(function (o) {
       o.addEventListener('change', function () {
         answered = o.value;
-        write(SEEN_KEY, answered);
+        write(ANSWERED_KEY, answered);
         decorateLinks(answered);
 
         /* Counted server-side for the monthly email. If the site is still a
@@ -253,17 +277,14 @@
           body: JSON.stringify({ source: answered }),
           keepalive: true
         }).catch(function () { /* offline, or not deployed yet */ });
+
         if (thanks) thanks.textContent = 'Thanks — that tells me where to put the next flyer.';
-        setTimeout(closeSurvey, 1100);
+        window.setTimeout(closeSurvey, 1200);
       });
     });
 
     survey.querySelectorAll('[data-survey-close]').forEach(function (el) {
       el.addEventListener('click', closeSurvey);
-    });
-
-    document.addEventListener('keydown', function (e) {
-      if (e.key === 'Escape' && !survey.hidden) closeSurvey();
     });
   }
 })();
