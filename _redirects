@@ -1,2 +1,5 @@
-/api/chat  /.netlify/functions/chat  200
-/api/heard  /.netlify/functions/heard  200
+# Cloudflare Pages: /showcase serves showcase.html by itself, and
+# /api/* is served by functions/api/*. Nothing to rewrite.
+
+# Old Netlify function paths, in case anyone bookmarked them.
+/.netlify/functions/*  /api/:splat  301

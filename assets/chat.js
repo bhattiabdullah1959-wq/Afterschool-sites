@@ -2,7 +2,7 @@
    After School Sites — chat widget front end
 
    Sends messages to /api/chat. The API key never lives here:
-   the endpoint is a server-side function (see netlify/functions/chat.js).
+   the endpoint is a server-side function (see functions/api/chat.js).
    If the endpoint isn't deployed yet, the widget says so and offers email.
    ────────────────────────────────────────────────────────── */
 (function () {

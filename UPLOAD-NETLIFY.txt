@@ -1,0 +1,55 @@
+AFTER SCHOOL SITES — Netlify upload pack
+========================================
+
+1. GitHub
+   Unzip this file. Put every item, at the same paths, in the root of
+   your repo. Do not put them in a subfolder. Commit.
+
+2. Netlify
+   app.netlify.com -> Add new site -> Import an existing project
+   -> GitHub -> pick the repo. The build settings come from netlify.toml:
+     Build command:       node scripts/build.js
+     Publish directory:   dist
+     Functions directory: netlify/functions
+
+3. Variables (Site configuration -> Environment variables)
+     CHAT_API_KEY        your chat provider key
+     CHAT_BASE_URL       e.g. https://openrouter.ai/api/v1
+     CHAT_MODEL          e.g. openai/gpt-4o-mini
+
+   If CHAT_API_KEY is empty, the chat uses Netlify's AI Gateway instead
+   (OPENAI_* is added for you, billed in Netlify credits).
+
+   Optional chat caps:
+     CHAT_DAILY_LIMIT    20 messages per visitor per day
+     CHAT_DAILY_TOTAL    150 messages for the whole site per day
+     CHAT_SALT           any string
+
+   Monthly survey email (sent by heard-report.js at 09:00 UTC on the 1st):
+     EMAIL_USER          your Gmail address
+     EMAIL_APP_PASSWORD  Google App Password for that account
+     EMAIL_TO            optional, defaults to EMAIL_USER
+
+4. Survey storage
+   Nothing to set up. Answers go to Netlify Blobs (store "heard") by
+   themselves, on the site's own plan.
+
+5. Your domain
+   Site configuration -> Domain management -> Add a domain, then point
+   the domain's DNS at Netlify when it asks.
+
+What is here:
+  index.html, showcase.html      the two pages
+  assets/                        styles, app.js, chat widget, old.css
+  demos/                         five demo sites
+  demos/before/                  the five dated "before" pages
+  netlify/functions/chat.js      Schola
+  netlify/functions/heard.js     survey votes
+  netlify/functions/heard-report.js  monthly email, runs by itself
+  netlify/functions/_lib/prompt.js   Schola's facts and prices
+  scripts/build.js               copies the public files into dist/
+  netlify.toml                   build settings and the /api redirects
+  package.json, package-lock.json
+
+This is the Netlify build, not the Cloudflare one. There is no GitHub
+Action and no REPORT_TOKEN here: Netlify runs the monthly email itself.

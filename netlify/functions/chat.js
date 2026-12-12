@@ -1,57 +1,35 @@
 /* ──────────────────────────────────────────────────────────
-   /api/chat — server-side chat endpoint
+   /api/chat — Schola's endpoint (Netlify Function)
 
-   Your own provider always wins over anything the host injects:
+   POST { messages: [{ role, content }] } -> { reply, model }
+
+   Your own provider always wins over anything Netlify injects:
 
      CHAT_API_KEY       your key — when set, this is the one used
      CHAT_BASE_URL      its endpoint, e.g. https://openrouter.ai/api/v1
-     CHAT_MODEL         its model id, e.g. openai/gpt-4o-mini or auto
+     CHAT_MODEL         its model id, e.g. openai/gpt-4o-mini
 
    With no CHAT_API_KEY the function falls back to Netlify's AI Gateway,
-   which injects these into every function (no key needed, billed in Netlify
-   credits). Outside Netlify the same fallback reads them from your .env:
+   which injects these into every function (no key needed, billed in
+   Netlify credits):
 
      OPENAI_API_KEY
      OPENAI_BASE_URL
      OPENAI_MODEL       (optional, defaults to gpt-4o-mini)
 
-   Daily caps so a public widget can't run up a bill:
-     CHAT_DAILY_LIMIT   (optional, messages per visitor per day, default 20)
-     CHAT_DAILY_TOTAL   (optional, messages for the whole site per day, default 150)
-     CHAT_SALT          (optional, any string; salts the hashed visitor key)
+   Daily caps so a public widget cannot run up a bill:
+     CHAT_DAILY_LIMIT   messages per visitor per day, default 20
+     CHAT_DAILY_TOTAL   messages for the whole site per day, default 150
+     CHAT_SALT          any string; salts the hashed visitor key
 
-   Counters live in Netlify Blobs so they survive cold starts. Without the
-   Blobs helper (for example `netlify dev` with no blobs context) they fall
-   back to memory, which is best-effort per instance only.
+   Counters live in Netlify Blobs, so they survive cold starts. Without the
+   Blobs helper they fall back to memory, which is best-effort only.
 
-   On Netlify: Site configuration → Environment variables.
-   Locally: .env, which is gitignored. Never commit a key.
+   Schola's facts live in _lib/prompt.js. Keys never live in this file.
    ────────────────────────────────────────────────────────── */
 
 const { createHash } = require('node:crypto');
-
-const SYSTEM = `You are Schola (Latin for school), the assistant on After School Sites, the website business of a high school student in Melton South, Victoria, Australia. You answer questions about websites for local businesses and quote the prices below. You are not a generic chatbot.
-
-FACTS — use these exactly, never invent others:
-- Name: you are Schola, Latin for school. It is the assistant's name — not a product, plan or price.
-- Builds: Starter $490 (one page: hours, location, phone, WhatsApp, menu or services list, gallery, enquiry buttons, Google-ready basics, 2-3 days). Food & hospitality $770 (categorised menu, preorder to WhatsApp, chatbot trained on the menu, reviews and catering section, Google Business Profile set up, 4-6 days). Custom from $1,400 (booking or ordering systems, online payments, multi-location or multi-language, copywriting, anything outside the template).
-- Care plans, three only, optional, cancel anytime: Lite $29/mo (hosting, backups, security updates, no edits). Care + Chat $49/mo (60 minutes of edits a month — the edits are what the fee buys; it also covers the chatbot after its free 6 months). Growth $99/mo (everything in Care + Chat plus two hours of edits, Google Business Profile managed, a monthly one-page report, replies within 1 business day, domain included). Lite ($29/mo, the lowest plan) is free for the first 3 months on a new build; the first month of any other care plan is also free. There is no fourth or fifth plan.
-- Chatbot: free for the first 6 months from the day the site goes live, on any build, including the free Starter launch builds. The 6 months start on the go-live date, not the deposit or the start of the build. After 6 months it needs a care plan that includes it — Care + Chat $49/mo or Growth $99/mo. With no plan it switches off and the site keeps working. Never describe the chatbot as free forever.
-- Domain: $6/mo or $40/yr, registered in the client's name. Included in Growth.
-- Launch offer: the first 5 businesses get a Starter build free — the $490 one-page build (hours, location, phone, WhatsApp, menu or services list, gallery, enquiry buttons), one free site per business. It runs until 31 January 2027 or when the fifth site is claimed. It is the Starter build, never the $770 one.
-- Launch kit: $1,000 all in — the Food & hospitality build plus logo, A5 flyers and business cards. Those are $1,090 bought separately; you save $90.
-- Design: logo from $180, flyers from $140, business cards from $90, all three $320. Printing is paid to the printer at cost, no markup.
-- Payment: half the build fee to start, half when it goes live.
-- Edits beyond a plan: $90/hr in 15-minute blocks, only after approval.
-- Extras: 3 months then list price if a discount is agreed, always traded for something. No lock-in contracts.
-
-RULES
-- Short answers. Two or three sentences unless asked to explain.
-- Never promise a Google ranking. Never invent testimonials, clients, guarantees or deadlines.
-- If something is not covered above, say you'll need to check and point them to bhattiabdullah1959@gmail.com or WhatsApp 0493 326 059.
-- Write in plain Australian English. No emoji, no markdown headings, no bullet lists longer than three items.`;
-
-/* ── daily caps ────────────────────────────────────────── */
+const { SYSTEM } = require('./_lib/prompt.js');
 
 const STORE_NAME = 'chat-rate';
 const DEFAULT_VISITOR_LIMIT = 20;
@@ -79,19 +57,16 @@ function today() {
   }).format(new Date());
 }
 
-function clientIp(event) {
-  const headers = event.headers || {};
-  const direct = headers['x-nf-client-connection-ip'] || headers['X-Nf-Client-Connection-Ip'];
-  if (direct) return String(direct).split(',')[0].trim();
-  const forwarded = headers['x-forwarded-for'] || headers['X-Forwarded-For'];
-  if (forwarded) return String(forwarded).split(',')[0].trim();
-  return 'unknown';
-}
-
 /* Raw IPs are never stored: the key is a salted hash. */
 function visitorHash(event) {
+  const headers = event.headers || {};
+  const ip =
+    headers['x-nf-client-connection-ip'] ||
+    headers['x-forwarded-for'] ||
+    headers['client-ip'] ||
+    'unknown';
   return createHash('sha256')
-    .update(clientIp(event) + '|' + (process.env.CHAT_SALT || 'after-school-sites'))
+    .update(String(ip).split(',')[0].trim() + '|' + (process.env.CHAT_SALT || 'after-school-sites'))
     .digest('hex')
     .slice(0, 32);
 }
@@ -164,25 +139,21 @@ async function takeQuota(event) {
 function json(statusCode, body, extra) {
   return {
     statusCode: statusCode,
-    headers: Object.assign({ 'content-type': 'application/json' }, extra || {}),
+    headers: Object.assign({ 'content-type': 'application/json', 'cache-control': 'no-store' }, extra || {}),
     body: JSON.stringify(body)
   };
 }
 
 function limited(quota) {
-  return json(
-    429,
-    {
-      error: 'Daily limit reached',
-      scope: quota.scope,
-      limit: quota.limit,
-      message:
-        quota.scope === 'visitor'
-          ? 'That is the daily limit for this chat. Email bhattiabdullah1959@gmail.com or message 0493 326 059 and I will answer there — the limit resets tomorrow.'
-          : 'The chat has hit its daily limit for the whole site. Email bhattiabdullah1959@gmail.com or message 0493 326 059 and I will answer there — it resets tomorrow.'
-    },
-    { 'cache-control': 'no-store' }
-  );
+  return json(429, {
+    error: 'Daily limit reached',
+    scope: quota.scope,
+    limit: quota.limit,
+    message:
+      quota.scope === 'visitor'
+        ? 'That is the daily limit for this chat. Email bhattiabdullah1959@gmail.com or message 0493 326 059 and I will answer there — the limit resets tomorrow.'
+        : 'The chat has hit its daily limit for the whole site. Email bhattiabdullah1959@gmail.com or message 0493 326 059 and I will answer there — it resets tomorrow.'
+  });
 }
 
 /* ── which provider answers ───────────────────────────────
@@ -213,7 +184,7 @@ function config() {
 
 exports.handler = async function (event) {
   if (event.httpMethod !== 'POST') {
-    return { statusCode: 405, body: JSON.stringify({ error: 'Method not allowed' }) };
+    return json(405, { error: 'Method not allowed' }, { allow: 'POST' });
   }
 
   const settings = config();
@@ -279,9 +250,10 @@ exports.handler = async function (event) {
   }
 
   const data = await res.json();
-  const reply = data && data.choices && data.choices[0] && data.choices[0].message
-    ? String(data.choices[0].message.content || '').trim()
-    : '';
+  const reply =
+    data && data.choices && data.choices[0] && data.choices[0].message
+      ? String(data.choices[0].message.content || '').trim()
+      : '';
 
   return json(200, { reply: reply, model: model });
 };
