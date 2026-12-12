@@ -1370,30 +1370,9 @@ body.is-locked .head {
 
 /* ── contact ─────────────────────────────────────────────── */
 
-.contact-sec {
-  position: relative;
-  overflow: clip;
-  background: var(--ink);
-  color: var(--paper);
-  padding-block: clamp(64px, 9vw, 118px);
-}
-.contact-sec::before {
-  content: '';
-  position: absolute;
-  inset: 0;
-  background:
-    radial-gradient(80% 60% at 85% 10%, rgba(178, 60, 29, 0.28), transparent 62%),
-    radial-gradient(60% 50% at 5% 95%, rgba(217, 161, 59, 0.1), transparent 60%);
-  pointer-events: none;
-}
-.contact-sec .wrap { position: relative; }
-.contact-sec .kicker { color: rgba(242, 236, 224, 0.62); }
-.contact-sec .lede { color: rgba(242, 236, 224, 0.66); margin-top: 20px; }
-.contact-sec .display em { color: #e08a6d; }
-
 .contact-links {
-  margin-top: clamp(32px, 4.6vw, 56px);
-  border-bottom: 1px solid rgba(242, 236, 224, 0.18);
+  margin-top: clamp(30px, 4vw, 48px);
+  border-bottom: 1px solid var(--rule);
 }
 .contact-link {
   display: grid;
@@ -1401,21 +1380,22 @@ body.is-locked .head {
   gap: clamp(12px, 3vw, 34px);
   align-items: center;
   padding-block: clamp(16px, 2.2vw, 24px);
-  border-top: 1px solid rgba(242, 236, 224, 0.18);
+  border-top: 1px solid var(--rule);
   transition: color 0.25s ease, padding-left 0.35s var(--ease);
 }
-.contact-link:hover { padding-left: 10px; color: #e08a6d; }
+.contact-link:hover { padding-left: 10px; color: var(--rust); }
 .contact-link__k {
   font-size: 0.6rem;
   font-weight: 600;
   letter-spacing: 0.17em;
   text-transform: uppercase;
-  color: rgba(242, 236, 224, 0.5);
+  color: var(--muted);
 }
 .contact-link__v {
   font-family: var(--display);
-  font-size: clamp(1.15rem, 2.4vw, 1.72rem);
-  letter-spacing: -0.018em;
+  font-weight: 500;
+  font-size: clamp(1.12rem, 1.8vw, 1.4rem);
+  letter-spacing: -0.015em;
   line-height: 1.2;
   overflow-wrap: anywhere;
 }
@@ -1428,8 +1408,10 @@ body.is-locked .head {
   justify-content: space-between;
   gap: 8px 24px;
   margin-top: 24px;
+  padding-top: 16px;
+  border-top: 1px solid var(--rule-soft);
   font-size: 0.76rem;
-  color: rgba(242, 236, 224, 0.5);
+  color: var(--muted);
 }
 
 /* ── footer ──────────────────────────────────────────────── */
