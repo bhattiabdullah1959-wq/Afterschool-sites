@@ -440,6 +440,7 @@ body.is-locked .head {
   gap: clamp(30px, 5vw, 76px);
   align-items: end;
 }
+.hero__copy { min-width: 0; }
 
 .kicker {
   display: flex;
@@ -746,6 +747,7 @@ body.is-locked .head {
 }
 .sec__rule { width: 40px; height: 1px; background: var(--rule-strong); }
 
+.sec__body { min-width: 0; }
 .sec__head { max-width: 62ch; }
 .sec__head .h2 { margin-top: 12px; }
 .sec__head .lede { margin-top: 18px; }
@@ -1494,6 +1496,7 @@ body.is-locked .head {
   gap: 20px 40px;
   align-items: end;
 }
+.ex__id { min-width: 0; }
 .ex__k {
   display: flex;
   flex-wrap: wrap;
