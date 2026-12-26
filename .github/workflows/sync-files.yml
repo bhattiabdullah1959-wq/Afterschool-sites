@@ -13,11 +13,11 @@ jobs:
       - name: Rebuild files from parts
         run: |
           set -e
-          if [ -f _sync/styles.a ] && [ -f _sync/styles.b ]; then
-            cat _sync/styles.a _sync/styles.b > assets/styles.css
+          if ls _sync/styles.* >/dev/null 2>&1; then
+            cat _sync/styles.* > assets/styles.css
           fi
-          if [ -f _sync/index.a ] && [ -f _sync/index.b ]; then
-            cat _sync/index.a _sync/index.b > index.html
+          if ls _sync/index.* >/dev/null 2>&1; then
+            cat _sync/index.* > index.html
           fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
