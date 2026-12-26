@@ -1,8 +1,20 @@
+# secrets — the chat API key lives in the host's environment, never in the repo
 .env
 .env.local
+
+# build output (Cloudflare Pages rebuilds this on every deploy)
 dist/
+
+# scratch screenshots and local deploy bundles
 artifacts/
 shots/
 *.zip
-node_modules/
+
+# wrangler pages dev local state
+.wrangler/
+
+# OS noise
 .DS_Store
+
+# Installed by npm ci on your machine and in the GitHub Action.
+node_modules/
